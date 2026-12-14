@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI Agent 技能市场 - 好用、免费、中文优先的 Agent Skills 发现平台">
+<title>AI Agent 技能市场 · SkillMarket</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --secondary: #7c3aed;
+    --accent: #06b6d4;
+    --gold: #f59e0b;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --radius: 16px;
+    --shadow: 0 4px 6px -1px rgba(15, 23, 42, .06), 0 10px 30px -10px rgba(15, 23, 42, .12);
+    --shadow-hover: 0 10px 20px -5px rgba(79, 70, 229, .16), 0 20px 40px -12px rgba(79, 70, 229, .22);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+
+  :focus-visible {
+    outline: 3px solid rgba(79, 70, 229, .45);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #312e81 0%, #4f46e5 48%, #6d28d9 100%);
+    color: #fff;
+    padding: 54px 24px 76px;
+  }
+
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: .25;
+    pointer-events: none;
+  }
+  .hero::before {
+    width: 420px; height: 420px;
+    top: -180px; right: -90px;
+    background: radial-gradient(circle, #22d3ee, transparent 70%);
+  }
+  .hero::after {
+    width: 360px; height: 360px;
+    bottom: -220px; left: -60px;
+    background: radial-gradient(circle, #f472b6, transparent 70%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand { display: flex; align-items: center; gap: 12px; }
+
+  .brand-mark {
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.28);
+    font-size: 22px;
+    font-weight: 800;
+    backdrop-filter: blur(6px);
+  }
+
+  .brand-text strong {
+    display: block;
+    font-size: 19px;
+    letter-spacing: .3px;
+  }
+  .brand-text span {
+    display: block;
+    font-size: 12px;
+    opacity: .72;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+    transition: background .2s, transform .2s;
+  }
+  .lang-toggle:hover { background: rgba(255,255,255,.22); transform: translateY(-1px); }
+  .lang-toggle .globe { font-size: 15px; }
+
+  .hero-copy { margin-top: 52px; max-width: 780px; }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.22);
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -.5px;
+  }
+  .hero h1 .hl {
+    background: linear-gradient(90deg, #67e8f9, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .slogan {
+    margin-top: 16px;
+    font-size: clamp(15px, 2.2vw, 19px);
+    font-weight: 600;
+    color: #e0e7ff;
+  }
+  .subtitle {
+    margin-top: 8px;
+    font-size: 14px;
+    color: rgba(255,255,255,.72);
+    max-width: 780px;
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 30px;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat b { font-size: 24px; line-height: 1.1; }
+  .stat span { font-size: 12px; color: rgba(255,255,255,.68); margin-top: 3px; }
+
+  /* ---------- Search ---------- */
+  .search-wrap {
+    max-width: 1180px;
+    margin: -34px auto 0;
+    position: relative;
+    z-index: 5;
+    padding: 0 24px;
+  }
+
+  .search-box {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px -14px rgba(15, 23, 42, .28);
+    border: 1px solid rgba(255,255,255,.8);
+  }
+
+  .search-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 12px;
+    min-width: 0;
+  }
+  .search-icon { color: #94a3b8; font-size: 18px; flex: none; }
+  .search-box input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    font-size: 15px;
+    color: var(--text);
+    background: transparent;
+    padding: 12px 0;
+  }
+  .search-box input::placeholder { color: #a1a1aa; }
+
+  .btn-search {
+    flex: none;
+    border: 0;
+    border-radius: 12px;
+    padding: 0 30px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    box-shadow: 0 6px 16px -6px rgba(79,70,229,.7);
+    transition: transform .18s, box-shadow .18s, filter .18s;
+  }
+  .btn-search:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -8px rgba(79,70,229,.8); filter: brightness(1.05); }
+  .btn-search:active { transform: translateY(0); }
+
+  /* ---------- Main ---------- */
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 34px 24px 70px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .section-head h2 { font-size: 17px; font-weight: 750; }
+  .section-head small { font-size: 12px; color: var(--muted); }
+
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 24px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all .18s ease;
+    white-space: nowrap;
+  }
+  .chip:hover { border-color: #c7d2fe; color: var(--primary); transform: translateY(-1px); }
+  .chip.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 6px 16px -6px rgba(79,70,229,.65);
+  }
+  .chip .ico { font-size: 14px; opacity: .9; }
+  .chip .num { opacity: .6; font-size: 11px; }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .result-count { font-size: 14px; color: var(--muted); }
+  .result-count b { color: var(--primary); font-size: 17px; }
+  .sort-note {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--muted);
+    padding: 5px 11px; border-radius: 999px; background: #eef2ff; color: var(--primary-dark);
+  }
+  .toolbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sort-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 999px;
+    background: #eef2ff;
+  }
+  .sort-btn {
+    border: 0;
+    background: transparent;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 650;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .sort-btn:hover { color: var(--primary); }
+  .sort-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 8px -3px rgba(79,70,229,.45);
+  }
+
+  .hot-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .hot-row span { font-size: 12px; color: var(--muted); }
+  .hot-tag {
+    border: 0; background: #f1f5f9; color: #475569;
+    font-size: 12px; padding: 4px 10px; border-radius: 999px;
+    transition: background .15s, color .15s;
+  }
+  .hot-tag:hover { background: #e0e7ff; color: var(--primary); }
+
+  /* ---------- Cards ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    opacity: 0;
+    transition: opacity .22s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: #c7d2fe;
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  .card-title .en-name {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: #94a3b8;
+    margin-top: 2px;
+    letter-spacing: .2px;
+  }
+
+  .badge {
+    flex: none;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: .3px;
+  }
+  .badge.official { background: #ecfdf5; color: #059669; }
+  .badge.github { background: #f1f5f9; color: #334155; }
+  .badge.gitee { background: #fff1f2; color: #e11d48; }
+
+  .card-cat {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    background: #eef2ff;
+    padding: 3px 9px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .card-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card-line .card-cat { margin-bottom: 0; }
+  .card-date {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.65;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .rating { display: inline-flex; align-items: center; gap: 5px; }
+  .stars { color: var(--gold); font-size: 14px; letter-spacing: 1px; white-space: nowrap; }
+  .stars .off { color: #dbe3ee; }
+  .rating-num { font-size: 13px; font-weight: 800; color: #b45309; }
+
+  .btn-detail {
+    border: 0;
+    background: #eef2ff;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 8px;
+    transition: background .15s, color .15s;
+  }
+  .btn-detail:hover { background: var(--primary); color: #fff; }
+
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tag {
+    font-size: 11px;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+
+  /* ---------- Empty ---------- */
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 70px 20px;
+    background: #fff;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+  }
+  .empty .icon { font-size: 42px; color: #cbd5e1; }
+  .empty h3 { margin-top: 12px; font-size: 17px; }
+  .empty p { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .empty button {
+    margin-top: 18px; border: 0; border-radius: 9px;
+    padding: 9px 18px; font-size: 13px; font-weight: 700;
+    color: #fff; background: var(--primary);
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    background: #fff;
+    padding: 26px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer strong { color: var(--primary-dark); }
+  footer .author-contact { margin-top: 8px; }
+
+  /* ---------- Modal ---------- */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, .58);
+    backdrop-filter: blur(4px);
+  }
+  .modal.show { display: flex; animation: fade .18s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-panel {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 30px 70px -20px rgba(0,0,0,.4);
+    padding: 32px;
+    animation: rise .22s ease;
+  }
+  @keyframes rise { from { transform: translateY(14px) scale(.98); opacity: .6; } to { transform: none; opacity: 1; } }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    border: 0; border-radius: 50%;
+    background: #f1f5f9; color: #64748b;
+    font-size: 18px; line-height: 1;
+    transition: background .15s, color .15s;
+  }
+  .modal-close:hover { background: #e2e8f0; color: var(--text); }
+
+  .modal-cat {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    color: var(--primary); background: #eef2ff;
+    padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
+  }
+  .modal-panel h3 { font-size: 24px; line-height: 1.3; padding-right: 40px; }
+  .modal-panel h3 small { display: block; font-size: 12px; font-weight: 500; color: #94a3b8; margin-top: 4px; }
+
+  .modal-rating {
+    display: flex; align-items: center; gap: 10px;
+    margin: 16px 0 20px; padding: 12px 16px;
+    background: linear-gradient(135deg, #fffbeb, #fff7ed);
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+  }
+  .modal-rating .stars { font-size: 17px; }
+  .modal-rating b { color: #b45309; font-size: 18px; }
+  .modal-rating span { font-size: 12px; color: #92400e; }
+
+  .modal-section { margin-top: 20px; }
+  .modal-section h4 {
+    font-size: 12px; font-weight: 800; letter-spacing: 1px;
+    color: #94a3b8; text-transform: uppercase; margin-bottom: 7px;
+  }
+  .modal-section p { font-size: 14px; color: #475569; line-height: 1.75; }
+
+  .modal-facts {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-top: 20px;
+  }
+  .fact {
+    background: #f8fafc; border: 1px solid var(--border);
+    border-radius: 10px; padding: 11px 14px;
+  }
+  .fact span { display: block; font-size: 11px; color: #94a3b8; }
+  .fact b { font-size: 14px; color: #334155; }
+
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+
+  .link-box {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border: 1px solid #c7d2fe;
+    background: #f5f3ff;
+    border-radius: 12px;
+  }
+  .link-box label { display: block; font-size: 11px; font-weight: 700; color: #7c3aed; margin-bottom: 7px; }
+  .link-row { display: flex; flex-direction: column; gap: 8px; }
+  .link-row input {
+    width: 100%; min-width: 0;
+    border: 1px solid #ddd6fe; border-radius: 8px;
+    padding: 9px 11px; font-size: 12px; color: #475569;
+    background: #fff; outline: none;
+  }
+  .link-actions { display: flex; gap: 8px; }
+  .link-actions .btn-open,
+  .link-actions .btn-copy,
+  .link-actions .btn-install {
+    flex: 1 1 0; min-width: 0;
+    padding-left: 8px; padding-right: 8px;
+  }
+  .btn-open, .btn-copy, .btn-install {
+    flex: none; border: 0; border-radius: 8px;
+    padding: 9px 14px; font-size: 12px; font-weight: 700; color: #fff;
+    background: var(--primary); transition: filter .15s;
+  }
+  .btn-copy { background: #64748b; }
+  .btn-install { background: #7c3aed; }
+  .btn-open:hover, .btn-copy:hover, .btn-install:hover { filter: brightness(1.1); }
+
+  .ref-box {
+    margin-top: 16px;
+    padding: 13px 16px;
+    border: 1px solid #fde68a;
+    background: #fffbeb;
+    border-radius: 12px;
+  }
+  .ref-box label { display: block; font-size: 11px; font-weight: 700; color: #b45309; margin-bottom: 6px; }
+  .ref-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: #92400e;
+    word-break: break-all; line-height: 1.5;
+  }
+  .ref-link:hover { color: #b45309; text-decoration: underline; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    .hero { padding: 30px 18px 66px; }
+    .hero-copy { margin-top: 36px; }
+    .stats { gap: 18px; }
+    .search-wrap { padding: 0 16px; }
+    .search-box { flex-direction: column; padding: 8px; }
+    .search-input-wrap { padding-left: 8px; }
+    .btn-search { padding: 13px; }
+    main { padding: 26px 16px 56px; }
+    .grid { grid-template-columns: 1fr; }
+    .modal-panel { padding: 24px 20px; }
+    .modal-facts { grid-template-columns: 1fr; }
+    .link-actions .btn-open,
+    .link-actions .btn-copy,
+    .link-actions .btn-install { padding: 9px 6px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div class="brand-text">
+          <strong data-i18n="brandName">Agent 技能市场</strong>
+          <span>SkillMarket</span>
+        </div>
+      </div>
+      <button class="lang-toggle" id="langBtn" type="button" aria-label="Switch language">
+        <span class="globe">◎</span><span id="langLabel">EN</span>
+      </button>
+    </div>
+
+    <div class="hero-copy">
+      <div class="eyebrow" data-i18n="eyebrow">CURATED AGENT SKILLS</div>
+      <h1 data-i18n="heroTitle">给 AI Agent 装上<span class="hl">超能力</span></h1>
+      <div class="slogan" data-i18n="slogan">好用 · 免费 · 中文优先，技能一站配齐</div>
+      <p class="subtitle" data-i18n="subtitle">精选 GitHub/Gitee/百度/必应/今日头条 上优质 Agent Skills，按分类浏览、按关键词搜索，即查即用。</p>
+      <div class="stats">
+        <div class="stat"><b id="statSkills">0</b><span data-i18n="statSkills">精选技能</span></div>
+        <div class="stat"><b id="statCats">0</b><span data-i18n="statCats">技能分类</span></div>
+        <div class="stat"><b>2</b><span data-i18n="statSources">开源来源</span></div>
+        <div class="stat"><b>100%</b><span data-i18n="statFree">免费开放</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <form class="search-box" id="searchForm" role="search">
+    <div class="search-input-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="search" id="searchInput" autocomplete="off" data-i18n-ph="searchPlaceholder" aria-label="搜索技能">
+    </div>
+    <button class="btn-search" type="submit" data-i18n="searchBtn">搜索</button>
+  </form>
+  <div class="hot-row" id="hotRow"></div>
+</div>
+
+<main>
+  <div class="section-head">
+    <h2 data-i18n="catTitle">技能分类</h2>
+    <small data-i18n="catHint">点击分类快速筛选</small>
+  </div>
+  <div class="categories" id="categories"></div>
+
+  <div class="toolbar">
+    <div class="result-count" id="resultCount"></div>
+    <div class="toolbar-actions">
+      <div class="sort-tabs" id="sortTabs"></div>
+      <div class="sort-note">↕ <span id="sortNote">按匹配度 + 推荐指数由高到低排序</span></div>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <span data-i18n="footer">数据整理自 GitHub/Gitee/百度/必应/今日头条 公开仓库与社区推荐</span> ·
+  <strong data-i18n="footerRating">推荐指数依据 Star 数与社区口碑综合评定</strong>
+  <div class="author-contact" data-i18n="authorContact">作者联系方式：272228000@qq.com</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-panel" id="modalPanel">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   数据区：技能数据内嵌在 HTML 中，便于 Gitee Pages 纯静态发布
+   维护方式：在 SKILLS 数组中添加/修改条目即可
+   ========================================================= */
+const CATEGORIES = [
+  { id: 'all',           zh: '全部技能',   en: 'All Skills',        ico: '✦' },
+  { id: 'office',        zh: '办公效率',   en: 'Office',            ico: '▤' },
+  { id: 'document',      zh: '文档处理',   en: 'Documents',         ico: '▧' },
+  { id: 'presentation',  zh: 'PPT 演示',   en: 'Presentations',     ico: '▣' },
+  { id: 'design',        zh: '设计创意',   en: 'Design',            ico: '◈' },
+  { id: 'frontend',      zh: '前端开发',   en: 'Frontend',          ico: '⌘' },
+  { id: 'coding',        zh: '编程开发',   en: 'Development',       ico: '⌥' },
+  { id: 'testing',       zh: '测试验证',   en: 'Testing',           ico: '✓' },
+  { id: 'browser',       zh: '浏览器自动化', en: 'Browser Auto',    ico: '⊞' },
+  { id: 'game',          zh: '游戏开发',   en: 'Game Dev',          ico: '⬡' },
+  { id: 'video',         zh: '视频动画',   en: 'Video & Motion',    ico: '▶' },
+  { id: 'data',          zh: '数据分析',   en: 'Data & Analytics',  ico: '◊' },
+  { id: 'writing',       zh: '内容写作',   en: 'Writing',           ico: '✎' },
+  { id: 'research',      zh: '研究学习',   en: 'Research',          ico: '◎' },
+  { id: 'security',      zh: '安全审计',   en: 'Security',          ico: '⛨' },
+  { id: 'cloud',         zh: '云服务运维', en: 'Cloud & DevOps',    ico: '☁' },
+  { id: 'academic',      zh: '科研学术',   en: 'Academic',          ico: '⚗' },
+  { id: 'robotics',      zh: '机器人具身', en: 'Robotics',          ico: '⬢' },
+  { id: 'meta',          zh: '元技能',     en: 'Meta Skills',       ico: '⚙' }
+];
+
+const SKILLS = [
+  {
+    id:'pdf', name:{zh:'PDF 文档解析',en:'PDF Parsing'}, cat:'document', rating:4.9, source:'Anthropic', stars:'137k', addedAt:'2026-09-16',
+    url:'https://github.com/anthropics/skills/tree/main/skills/pdf',
+    desc:{zh:'从 PDF 中提取文本、表格与元数据，支持扫描件 OCR 与结构化输出。',en:'Extract text, tables and metadata from PDFs, with OCR and structured output.'},
+    detail:{zh:'Anthropic 官方文档处理技能之一。可稳健解析复杂版式 PDF，保留标题层级与表格结构，支持批量处理与知识库导入场景，是资料整理与 RAG 预处理的高频基础技能。',en:'One of Anthropic\'s official document skills. Reliably parses complex PDF layouts while preserving heading hierarchy and tables, ideal for knowledge-base ingestion and RAG preprocessing.'},
+    tags:[['文档处理','Document'],['官方','Official'],['OCR']]
+  },
+  {
+    id:'docx', name:{zh:'DOCX Word 文档处理',en:'DOCX Document Handling'}, cat:'document', rating:4.8, source:'Anthropic', stars:'137k', addedAt:'2026-09-17',
+    url:'https://github.com/anthropics/skills/tree/main/skills/docx',
+    desc:{zh:'创建、编辑与分析 Word 文档，支持修订痕迹与格式保留。',en:'Create, edit and analyze Word documents with tracked changes and formatting preserved.'},
+    detail:{zh:'官方办公文档技能，覆盖新建 DOCX、模板套用、段落与样式调整、审阅修订等操作。适合自动生成合同、报告、会议纪要等企业文档。',en:'Official office document skill covering DOCX creation, templating, styles and tracked changes. Perfect for auto-generating contracts, reports and meeting minutes.'},
+    tags:[['Word','Word'],['办公','Office'],['官方','Official']]
+  },
+  {
+    id:'xlsx', name:{zh:'XLSX 电子表格处理',en:'XLSX Spreadsheet'}, cat:'document', rating:4.8, source:'Anthropic', stars:'137k', addedAt:'2026-09-18',
+    url:'https://github.com/anthropics/skills/tree/main/skills/xlsx',
+    desc:{zh:'电子表格创建与编辑：公式、图表、数据清洗与格式转换。',en:'Create and edit spreadsheets: formulas, charts, data cleaning and format conversion.'},
+    detail:{zh:'支持读取现有工作簿、编写公式、生成图表与透视分析，并可把 CSV、JSON 等数据转换为带样式的 Excel 文件，适用于财务报表与运营数据分析。',en:'Reads workbooks, writes formulas, builds charts and converts CSV/JSON data into styled Excel files. Suited for financial reports and operational analytics.'},
+    tags:[['Excel','Excel'],['数据分析','Data'],['官方','Official']]
+  },
+  {
+    id:'pptx', name:{zh:'PPTX 演示文稿生成',en:'PPTX Presentations'}, cat:'presentation', rating:4.8, source:'Anthropic', stars:'137k', addedAt:'2026-09-19',
+    url:'https://github.com/anthropics/skills/tree/main/skills/pptx',
+    desc:{zh:'读取、生成与调整幻灯片，内置布局、模板与图表能力。',en:'Read, generate and adjust slides with built-in layouts, templates and charts.'},
+    detail:{zh:'官方演示文稿技能，可根据大纲自动生成多页 PPT，统一字体与配色，并支持从已有模板继承企业视觉规范，大幅缩短汇报材料制作时间。',en:'Official presentation skill that generates multi-slide decks from outlines, unifies typography and colors, and inherits corporate templates.'},
+    tags:[['PPT','PPT'],['演示','Slides'],['官方','Official']]
+  },
+  {
+    id:'internal-comms', name:{zh:'内部沟通写作',en:'Internal Communications'}, cat:'office', rating:4.4, source:'Anthropic', stars:'137k', addedAt:'2026-09-20',
+    url:'https://github.com/anthropics/skills/tree/main/skills/internal-comms',
+    desc:{zh:'撰写结构清晰的企业内部通知、状态汇报与简报。',en:'Write clear internal announcements, status reports and newsletters.'},
+    detail:{zh:'提供内部沟通的常见文体模板与语气规范，帮助 Agent 产出专业的周报、项目同步、变更通知等，减少措辞反复修改。',en:'Provides templates and tone guidelines for internal genres, helping agents produce professional weekly reports, project updates and change notices.'},
+    tags:[['企业沟通','Comms'],['写作','Writing']]
+  },
+  {
+    id:'doc-coauthoring', name:{zh:'文档协同创作',en:'Document Co-authoring'}, cat:'office', rating:4.3, source:'Anthropic', stars:'137k', addedAt:'2026-09-21',
+    url:'https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring',
+    desc:{zh:'与用户协作起草、迭代与审阅长篇文档的标准化流程。',en:'A structured workflow for drafting, iterating and reviewing long documents with users.'},
+    detail:{zh:'把文档写作拆成需求澄清、大纲确认、分段撰写与一致性审校等阶段，避免一次性生成长文导致结构松散，适合方案书与技术白皮书。',en:'Breaks document writing into clarification, outline, section drafting and consistency review—ideal for proposals and technical white papers.'},
+    tags:[['文档','Document'],['流程','Workflow']]
+  },
+  {
+    id:'meeting-intel', name:{zh:'会议智能与预读',en:'Meeting Intelligence'}, cat:'office', rating:4.5, source:'Anthropic', stars:'137k', addedAt:'2026-09-22',
+    url:'https://github.com/anthropics/skills/tree/main/skills',
+    desc:{zh:'汇总背景资料，生成会前预读、议程与会后纪要。',en:'Gather context and generate pre-reads, agendas and post-meeting notes.'},
+    detail:{zh:'结合 Notion 等知识源收集背景，调研相关材料后输出内部预读与对外议程，并可将结论回写，形成会议闭环。',en:'Collects background from sources like Notion, researches materials, then produces internal pre-reads and external agendas with write-back.'},
+    tags:[['会议','Meeting'],['Notion','Notion']]
+  },
+  {
+    id:'linlan-excel', name:{zh:'Excel 全栈处理包',en:'Excel Full-stack Skills'}, cat:'data', rating:4.6, source:'Gitee', stars:'—', addedAt:'2026-09-23',
+    url:'https://gitee.com/linlannet/linlan-skills/tree/develop',
+    desc:{zh:'xlsx 创建读取、样式格式化、pandas 分析与 PDF 转 Excel。',en:'Create/read xlsx, style formatting, pandas analytics and PDF-to-Excel conversion.'},
+    detail:{zh:'来自真实项目提炼的中文技能包，除 Excel 外还提供 PDF 知识提取、DrawIO 图表生成与 eframe 快速开发等技能，附带可执行脚本，可直接被 Agent 消费。',en:'A Chinese skill pack distilled from real projects. Besides Excel it includes PDF extraction, DrawIO diagrams and eframe rapid development with executable scripts.'},
+    tags:[['Excel','Excel'],['中文','Chinese'],['Gitee']]
+  },
+
+  {
+    id:'algorithmic-art', name:{zh:'算法艺术生成',en:'Algorithmic Art'}, cat:'design', rating:4.5, source:'Anthropic', stars:'137k', addedAt:'2026-09-24',
+    url:'https://github.com/anthropics/skills/tree/main/skills/algorithmic-art',
+    desc:{zh:'用生成算法与 p5.js 创作独特的视觉艺术与图案。',en:'Create unique visual art and patterns with generative algorithms and p5.js.'},
+    detail:{zh:'官方创意类技能，指导 Agent 通过参数化算法、噪声场与色彩理论生成可复现的艺术作品，适用于封面、海报与品牌视觉探索。',en:'Official creative skill guiding agents to produce reproducible art via parametric algorithms, noise fields and color theory.'},
+    tags:[['创意','Creative'],['可视化','Visual']]
+  },
+  {
+    id:'canvas-design', name:{zh:'画布视觉设计',en:'Canvas Design'}, cat:'design', rating:4.6, source:'Anthropic', stars:'137k', addedAt:'2026-09-25',
+    url:'https://github.com/anthropics/skills/tree/main/skills/canvas-design',
+    desc:{zh:'在画布上排版、配色与构图，生成高质量视觉稿。',en:'Layout, color and compose on canvas to produce high-quality visual designs.'},
+    detail:{zh:'提供画布设计的构图原则与配色方法，让 Agent 能直接输出可交付的视觉稿，常用于社交媒体图、活动 banner 与概念草图。',en:'Provides composition principles and color methods so agents can deliver production-ready visuals for social graphics, banners and concept sketches.'},
+    tags:[['设计','Design'],['视觉','Visual']]
+  },
+  {
+    id:'frontend-design', name:{zh:'前端界面设计',en:'Frontend Design'}, cat:'frontend', rating:4.7, source:'Anthropic', stars:'137k', addedAt:'2026-09-26',
+    url:'https://github.com/anthropics/skills/tree/main/skills/frontend-design',
+    desc:{zh:'生成高质感 Web 界面，注重排版、动效与响应式体验。',en:'Generate polished web interfaces with typography, motion and responsive UX.'},
+    detail:{zh:'官方设计技能，强调避免“AI 味”模板化界面，给出字体层级、留白、色彩与交互细节规范，适合落地页与仪表盘开发。',en:'Official design skill that avoids generic AI-looking UI and specifies type hierarchy, spacing, color and interaction details.'},
+    tags:[['前端','Frontend'],['UI','UI']]
+  },
+  {
+    id:'theme-factory', name:{zh:'主题工厂',en:'Theme Factory'}, cat:'design', rating:4.5, source:'Anthropic', stars:'137k', addedAt:'2026-09-27',
+    url:'https://github.com/anthropics/skills/tree/main/skills/theme-factory',
+    desc:{zh:'快速生成统一的配色、字体与主题变量方案。',en:'Quickly generate coherent palettes, typography and theme tokens.'},
+    detail:{zh:'为企业内部工具与演示材料快速套用一致主题，输出可直接使用的设计变量与样式片段，保持多份材料视觉统一。',en:'Applies consistent themes to internal tools and presentations, emitting ready-to-use design tokens and style snippets.'},
+    tags:[['主题','Theme'],['配色','Color']]
+  },
+  {
+    id:'slack-gif', name:{zh:'Slack GIF 动图制作',en:'Slack GIF Creator'}, cat:'design', rating:4.2, source:'Anthropic', stars:'137k', addedAt:'2026-09-28',
+    url:'https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator',
+    desc:{zh:'制作符合 Slack 规范的小体积动图与表情动画。',en:'Create lightweight Slack-compliant animated GIFs and emoji.'},
+    detail:{zh:'官方创意技能，约束尺寸、帧率与文件大小，指导 Agent 生成可用于团队沟通的动图，兼顾表现力与加载性能。',en:'Official creative skill constraining dimensions, frame rate and file size for team-friendly animated GIFs.'},
+    tags:[['动图','GIF'],['创意','Creative']]
+  },
+  {
+    id:'baoyu-illustrator', name:{zh:'文章配图生成',en:'Article Illustrator'}, cat:'design', rating:4.3, source:'Gitee', stars:'—', addedAt:'2026-09-29',
+    url:'https://gitee.com/jelk2888/agent-skills-monorepo',
+    desc:{zh:'根据文章主题自动生成配图与封面，适配中文内容平台。',en:'Generate article illustrations and covers tailored for Chinese content platforms.'},
+    detail:{zh:'Gitee 社区技能仓库中的创作类技能，面向公众号与内容平台，可根据段落语义生成风格统一的配图提示与图像产出流程。',en:'A creation skill from a Gitee community repo, tailored for WeChat and Chinese content platforms with consistent illustration styles.'},
+    tags:[['配图','Illustration'],['中文','Chinese']]
+  },
+
+  {
+    id:'superpowers', name:{zh:'Superpowers 工程闭环',en:'Superpowers'}, cat:'coding', rating:4.9, source:'GitHub', stars:'219k', addedAt:'2026-09-30',
+    url:'https://github.com/obra/superpowers',
+    desc:{zh:'把对话转为结构化软件工程流程：TDD、调试、代码审查与 Git Worktree。',en:'Turn conversations into structured engineering: TDD, debugging, code review and Git worktrees.'},
+    detail:{zh:'社区最热门的工程技能集合之一，覆盖从需求澄清到测试、审查、提交的完整闭环。通过强制流程显著提升 Agent 写代码的可靠性，适合中大型项目。',en:'One of the most popular engineering skill collections, covering the full loop from clarification to testing, review and commit—great for larger projects.'},
+    tags:[['TDD','TDD'],['工作流','Workflow'],['代码审查','Review']]
+  },
+  {
+    id:'mcp-builder', name:{zh:'MCP 服务器构建器',en:'MCP Builder'}, cat:'coding', rating:4.8, source:'Anthropic', stars:'137k', addedAt:'2026-10-01',
+    url:'https://github.com/anthropics/skills/tree/main/skills/mcp-builder',
+    desc:{zh:'指导创建高质量 MCP 服务器，连接外部 API 与数据源。',en:'Guide to building high-quality MCP servers that connect external APIs and data sources.'},
+    detail:{zh:'官方开发类技能，讲解 MCP 协议的资源、工具与提示设计，给出 TypeScript/Python 实现模板与安全实践，是接入第三方服务的入门首选。',en:'Official development skill explaining MCP resources, tools and prompts with TypeScript/Python templates and security practices.'},
+    tags:[['MCP','MCP'],['集成','Integration'],['官方','Official']]
+  },
+  {
+    id:'web-artifacts', name:{zh:'Web Artifacts 构建器',en:'Web Artifacts Builder'}, cat:'frontend', rating:4.7, source:'Anthropic', stars:'137k', addedAt:'2026-10-02',
+    url:'https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder',
+    desc:{zh:'构建可交互的 React Web 组件与仪表盘产物。',en:'Build interactive React web artifacts and dashboards.'},
+    detail:{zh:'官方技能，指导 Agent 生成自包含、可运行的富交互前端产物，覆盖组件拆分、状态管理与样式组织，适合原型验证。',en:'Official skill for generating self-contained, runnable interactive front-end artifacts with component structure and state management.'},
+    tags:[['React','React'],['前端','Frontend']]
+  },
+  {
+    id:'webapp-testing', name:{zh:'Web 应用测试',en:'Web App Testing'}, cat:'testing', rating:4.6, source:'Anthropic', stars:'137k', addedAt:'2026-10-03',
+    url:'https://github.com/anthropics/skills/tree/main/skills/webapp-testing',
+    desc:{zh:'使用 Playwright 对 Web 应用做端到端测试与截图验证。',en:'End-to-end testing and screenshot verification for web apps with Playwright.'},
+    detail:{zh:'官方开发技能，提供浏览器自动化脚本模式、断言策略与失败排查方法，让 Agent 能自行验证所写页面是否真正可用。',en:'Official skill with browser automation patterns, assertion strategies and failure triage so agents can verify the pages they build.'},
+    tags:[['测试','Testing'],['Playwright','Playwright']]
+  },
+  {
+    id:'mattpocock', name:{zh:'Matt Pocock TypeScript 实战',en:'Matt Pocock Skills'}, cat:'coding', rating:4.8, source:'GitHub', stars:'108k', addedAt:'2026-10-04',
+    url:'https://github.com/mattpocock/skills',
+    desc:{zh:'/grill-me 对齐需求、/tdd 测试驱动、/diagnose 结构化调试。',en:'/grill-me for alignment, /tdd for test-driven work, /diagnose for structured debugging.'},
+    detail:{zh:'TypeScript 布道师的实战技能包，强调先对齐再动手、用测试锁定行为、按证据定位问题，能显著减少 Agent 的无效改动。',en:'TypeScript educator\'s practical pack: align before coding, lock behavior with tests, diagnose with evidence—reducing wasted agent edits.'},
+    tags:[['TypeScript','TypeScript'],['TDD','TDD']]
+  },
+  {
+    id:'addyosmani', name:{zh:'Addy Osmani 生产级工程',en:'Addy Osmani Agent Skills'}, cat:'coding', rating:4.7, source:'GitHub', stars:'47k', addedAt:'2026-10-05',
+    url:'https://github.com/addyosmani/agent-skills',
+    desc:{zh:'/spec → /plan → /build → /test → /review → /ship 全流程。',en:'Full pipeline from spec, plan, build, test, review to ship.'},
+    detail:{zh:'Google Chrome 工程主管维护的生产级技能，把大型前端任务拆成可审查的阶段，内建性能与可访问性检查清单。',en:'Production-grade skills from a Chrome engineering lead, splitting large front-end tasks into reviewable phases with performance and a11y checklists.'},
+    tags:[['工程化','Engineering'],['前端','Frontend']]
+  },
+  {
+    id:'vercel', name:{zh:'Vercel 前端最佳实践',en:'Vercel Agent Skills'}, cat:'frontend', rating:4.7, source:'GitHub', stars:'26.7k', addedAt:'2026-10-06',
+    url:'https://github.com/vercel-labs/agent-skills',
+    desc:{zh:'React / Next.js 最佳实践、Web Design 指南与一键部署。',en:'React/Next.js best practices, web design guidance and one-click deploy.'},
+    detail:{zh:'Vercel 官方技能包，包含 40+ 条性能优化规则、响应式设计规范与部署流程，适合 Next.js 技术栈团队直接采用。',en:'Official Vercel pack with 40+ performance rules, responsive design guidance and deployment flows for Next.js teams.'},
+    tags:[['Next.js','Next.js'],['性能','Performance']]
+  },
+  {
+    id:'graphify', name:{zh:'Graphify 代码知识图谱',en:'Graphify'}, cat:'data', rating:4.6, source:'GitHub', stars:'54k', addedAt:'2026-10-07',
+    url:'https://github.com/safishamsi/graphify',
+    desc:{zh:'把代码库、SQL Schema、文档转为可查询知识图谱，省 70 倍 Token。',en:'Turn codebases, SQL schemas and docs into queryable knowledge graphs, saving 70x tokens.'},
+    detail:{zh:'支持 25 种语言，先构建结构化图谱再按需检索，避免把整个仓库塞进上下文。适合大型遗留系统的理解与重构前的调研。',en:'Supports 25 languages; builds a structured graph for on-demand retrieval instead of stuffing whole repos into context.'},
+    tags:[['知识图谱','Knowledge Graph'],['代码分析','Code Analysis']]
+  },
+  {
+    id:'gitee-workflow', name:{zh:'Gitee 工作流技能',en:'Gitee Agent Skills'}, cat:'coding', rating:4.4, source:'Gitee', stars:'—', addedAt:'2026-10-08',
+    url:'https://gitee.com/wangchao1994/gitee-agent-skills',
+    desc:{zh:'PR Review、Issue 闭环、版本发布与仓库探索等 Gitee 工作流。',en:'PR review, issue lifecycle, releases and repo exploration for Gitee.'},
+    detail:{zh:'基于 Gitee MCP Server 的中文技能合集，覆盖 review-pr、create-pr、implement-issue、create-release 等日常开发场景，对国内团队很友好。',en:'Chinese skill collection based on Gitee MCP Server, covering PR reviews, issue lifecycle, releases and daily workflows.'},
+    tags:[['Gitee','Gitee'],['DevOps','DevOps']]
+  },
+  {
+    id:'eframe', name:{zh:'eframe 框架快速开发',en:'eframe Rapid Development'}, cat:'coding', rating:4.2, source:'Gitee', stars:'—', addedAt:'2026-10-09',
+    url:'https://gitee.com/linlannet/linlan-skills/tree/develop',
+    desc:{zh:'在 SpringBoot + MyBatis + Vue3 上新增业务模块、生成 CRUD 代码。',en:'Add business modules and generate CRUD code on SpringBoot + MyBatis + Vue3.'},
+    detail:{zh:'来自真实项目的中文技能，沉淀了框架约定与踩坑经验，可让 Agent 按统一规范生成前后端代码，减少样板工作量。',en:'Chinese skill distilled from real projects; encodes framework conventions so agents generate consistent front-end and back-end code.'},
+    tags:[['Java','Java'],['Vue','Vue'],['中文','Chinese']]
+  },
+  {
+    id:'karpathy', name:{zh:'Karpathy 编程避坑指南',en:'Andrej Karpathy Skills'}, cat:'coding', rating:4.7, source:'GitHub', stars:'169k', addedAt:'2026-10-10',
+    url:'https://github.com/multica-ai/andrej-karpathy-skills',
+    desc:{zh:'总结 LLM 编程常见陷阱：错误假设、过度复杂、无关编辑。',en:'Common LLM coding pitfalls: wrong assumptions, overcomplication, irrelevant edits.'},
+    detail:{zh:'让模型在动手前先思考与核对，避免在未理解代码库时大范围改写。适合作为所有编码 Agent 的通用防护技能。',en:'Makes models reason and verify before editing, preventing broad rewrites without understanding the codebase.'},
+    tags:[['提示词','Prompt'],['最佳实践','Best Practice']]
+  },
+
+  {
+    id:'gamedev-awesome', name:{zh:'游戏开发技能大全',en:'Awesome Gamedev Skills'}, cat:'game', rating:4.8, source:'GitHub', stars:'67 skills', addedAt:'2026-10-11',
+    url:'https://github.com/gamedev-skills/awesome-gamedev-agent-skills',
+    desc:{zh:'67 个游戏开发技能，覆盖 Godot / Unity / Unreal 等 10 种引擎，自动路由。',en:'67 game-dev skills across 10 engines including Godot, Unity and Unreal, with auto-routing.'},
+    detail:{zh:'安装一次即可，主路由器会根据项目文件自动识别引擎并加载对应技能。内容基于引擎官方文档并锚定版本，涵盖物理、着色器、AI 行为与发布流程。',en:'Install once; a main router detects the engine from project files and loads the right skill. Version-anchored, engine-doc-based coverage of physics, shaders, AI and shipping.'},
+    tags:[['Godot','Godot'],['Unity','Unity'],['Unreal','Unreal']]
+  },
+  {
+    id:'gamedev-workflow', name:{zh:'游戏开发工作流技能库',en:'Game Dev Workflow Skills'}, cat:'game', rating:4.5, source:'GitHub', stars:'13 skills', addedAt:'2026-10-12',
+    url:'https://github.com/marblue939/ai-workflow-skills',
+    desc:{zh:'Unity 编辑器校验、冒烟断言、多端构建与截图取证等工作流。',en:'Unity editor verification, smoke assertions, multi-platform builds and visual evidence workflows.'},
+    detail:{zh:'源自两款自研游戏的实战经验，把反复用到的流程写成 SKILL.md：规格卡、实机诊断、构建矩阵、配置表校验等，强调“证据优先”。',en:'Battle-tested workflows from two shipped games: spec cards, in-game diagnosis, build matrix and config validation with evidence-first principles.'},
+    tags:[['Unity','Unity'],['Godot','Godot'],['测试','Testing']]
+  },
+  {
+    id:'game-dev-agent', name:{zh:'游戏开发专家子代理',en:'Game Developer Agent'}, cat:'game', rating:4.3, source:'GitHub', stars:'2 weeks', addedAt:'2026-10-13',
+    url:'https://github.com/travisjneuman/.claude',
+    desc:{zh:'Unity(C#)、Unreal(C++/蓝图) 与 Godot(GDScript) 专家子代理。',en:'Specialist subagent for Unity (C#), Unreal (C++/Blueprints) and Godot (GDScript).'},
+    detail:{zh:'作为子代理接入，专攻三大主流引擎的代码生成与问题排查，可在主代理派发游戏引擎任务时自动调用，减少上下文污染。',en:'A specialist subagent for the three major engines, invoked by a main agent to isolate engine-specific work and reduce context pollution.'},
+    tags:[['子代理','Subagent'],['引擎','Engine']]
+  },
+
+  {
+    id:'wewrite', name:{zh:'WeWrite 公众号写作',en:'WeWrite'}, cat:'writing', rating:4.5, source:'Gitee', stars:'—', addedAt:'2026-10-14',
+    url:'https://gitee.com/jelk2888/agent-skills-monorepo',
+    desc:{zh:'面向微信公众号的选题、撰写、排版与发布辅助技能。',en:'Topic selection, writing, formatting and publishing assistance for WeChat articles.'},
+    detail:{zh:'Gitee 中文技能仓库中的写作技能，熟悉公众号的标题风格、段落节奏与排版规范，可产出符合平台调性的草稿。',en:'A writing skill from a Chinese Gitee repo that understands WeChat article tone, structure and formatting conventions.'},
+    tags:[['公众号','WeChat'],['中文','Chinese']]
+  },
+  {
+    id:'prompt-optimizer', name:{zh:'Prompt 优化器',en:'Prompt Optimizer'}, cat:'writing', rating:4.7, source:'GitHub', stars:'30.5k', addedAt:'2026-10-15',
+    url:'https://github.com/linshenkx/prompt-optimizer',
+    desc:{zh:'把模糊需求拆解为可优化、可执行的步骤，提升 AI 输出质量。',en:'Break vague requests into optimizable, executable steps for better AI output.'},
+    detail:{zh:'提供结构化的提示词迭代方法，支持变量、模板与多轮对比，既能作为 Agent 技能调用，也可作为独立工具使用。',en:'Structured prompt iteration with variables, templates and side-by-side comparison; usable both as an agent skill and standalone tool.'},
+    tags:[['提示词','Prompt'],['优化','Optimization']]
+  },
+  {
+    id:'mr-prompter', name:{zh:'MR Prompter 提示词工程',en:'MR Prompter'}, cat:'writing', rating:4.2, source:'GitHub', stars:'1.5k', addedAt:'2026-10-16',
+    url:'https://github.com/865x44/mr-prompter',
+    desc:{zh:'内置 63 种技巧与 82 个模板，可生成、审计与优化任意 LLM 提示词。',en:'63 techniques and 82 templates to generate, audit and optimize prompts for any LLM.'},
+    detail:{zh:'轻量但体系完整的提示词工具箱，适合需要系统化梳理提示词策略的场景，也可作为 Agent 的提示词审查参考。',en:'A lightweight yet systematic prompt toolbox for auditing and improving prompt strategies across LLMs.'},
+    tags:[['提示词','Prompt'],['模板','Templates']]
+  },
+
+  {
+    id:'knowledge-capture', name:{zh:'知识捕获与整理',en:'Knowledge Capture'}, cat:'research', rating:4.3, source:'Anthropic', stars:'137k', addedAt:'2026-10-17',
+    url:'https://github.com/anthropics/skills/tree/main/skills',
+    desc:{zh:'把对话与资料中的关键信息沉淀为结构化知识笔记。',en:'Distill key information from conversations and materials into structured notes.'},
+    detail:{zh:'官方 Notion 相关技能之一，定义了从原始材料到可复用知识条目的抽取与归档流程，便于后续检索与关联。',en:'One of the official Notion-oriented skills, defining extraction and archiving flows from raw material to reusable notes.'},
+    tags:[['知识管理','Knowledge'],['笔记','Notes']]
+  },
+  {
+    id:'academy-guide', name:{zh:'学习路径向导',en:'Academy Guide'}, cat:'research', rating:4.2, source:'Anthropic', stars:'137k', addedAt:'2026-10-18',
+    url:'https://github.com/anthropics/skills/tree/main/skills/academy-guide',
+    desc:{zh:'为学习新主题生成分阶段、可执行的研读路径与练习。',en:'Generate staged, actionable study paths and exercises for new topics.'},
+    detail:{zh:'官方技能，把宽泛的学习目标拆解为阶段性任务、推荐资料与自测题，适合 Agent 充当学习教练或技术导师。',en:'Official skill that turns broad learning goals into staged tasks, recommended resources and self-checks.'},
+    tags:[['学习','Learning'],['教程','Tutorial']]
+  },
+
+  {
+    id:'trailofbits', name:{zh:'Trail of Bits 安全技能',en:'Trail of Bits Skills'}, cat:'security', rating:4.7, source:'GitHub', stars:'5.3k', addedAt:'2026-10-19',
+    url:'https://github.com/trailofbits/skills',
+    desc:{zh:'CodeQL / Semgrep 静态分析、智能合约审计与恶意软件检测。',en:'CodeQL/Semgrep static analysis, smart contract audits and malware detection.'},
+    detail:{zh:'知名安全研究团队出品，包含 26 个安全技能，把专业审计方法固化为可复用的 Agent 工作流，适合安全团队与区块链项目。',en:'From a renowned security research team: 26 skills turning expert audit methods into reusable agent workflows.'},
+    tags:[['静态分析','Static Analysis'],['安全审计','Audit']]
+  },
+  {
+    id:'snyk-scan', name:{zh:'Snyk Agent 安全扫描',en:'Snyk Agent Scan'}, cat:'security', rating:4.4, source:'GitHub', stars:'2.5k', addedAt:'2026-10-20',
+    url:'https://github.com/snyk/agent-scan',
+    desc:{zh:'检测 Skill 中的提示词注入、恶意载荷与密钥泄露等 15+ 风险。',en:'Detect prompt injection, malicious payloads and secret leaks in skills (15+ risks).'},
+    detail:{zh:'在安装第三方技能前做安全体检，识别提示词注入、可疑网络请求与凭据泄露，是引入外部 Agent Skills 的必备防线。',en:'A security check before installing third-party skills—detects prompt injection, suspicious network calls and credential leaks.'},
+    tags:[['扫描','Scanner'],['供应链','Supply Chain']]
+  },
+
+  {
+    id:'skill-creator', name:{zh:'Skill Creator 技能创建器',en:'Skill Creator'}, cat:'meta', rating:4.8, source:'Anthropic', stars:'137k', addedAt:'2026-10-21',
+    url:'https://github.com/anthropics/skills/tree/main/skills/skill-creator',
+    desc:{zh:'教授为 Claude 开发高质量 Skills 的最佳实践与模板。',en:'Teach best practices and templates for building high-quality Claude skills.'},
+    detail:{zh:'官方元技能，从触发描述、目录结构、渐进式披露到测试方法完整覆盖，是编写自己第一个 SKILL.md 的起点。',en:'Official meta-skill covering trigger descriptions, structure, progressive disclosure and testing—the starting point for your first SKILL.md.'},
+    tags:[['元技能','Meta'],['官方','Official']]
+  },
+  {
+    id:'skill-toolbox', name:{zh:'Skill Toolbox 28 合 1',en:'Skill Toolbox'}, cat:'meta', rating:4.6, source:'GitHub', stars:'10.5k', addedAt:'2026-10-22',
+    url:'https://github.com/weilsoun/skill-toolbox',
+    desc:{zh:'一次安装 28 个技能：写作、安全审计、TDD、Playwright、数据分析。',en:'Install 28 skills at once: writing, security, TDD, Playwright, data analysis.'},
+    detail:{zh:'按需激活的组合工具箱，避免逐个安装多个仓库；覆盖常见开发与办公场景，适合想快速体验多种能力的用户。',en:'An on-demand toolbox that avoids installing many repos one by one, covering common dev and office scenarios.'},
+    tags:[['工具箱','Toolbox'],['合集','Bundle']]
+  },
+  {
+    id:'self-improving', name:{zh:'Self-Improving Agent',en:'Self-Improving Agent'}, cat:'meta', rating:4.4, source:'GitHub', stars:'635', addedAt:'2026-10-23',
+    url:'https://github.com/peterskoett/self-improving-agent',
+    desc:{zh:'记录每一次纠正，自动沉淀为经验规则，避免重复踩坑。',en:'Record every correction and distill durable rules to avoid repeating mistakes.'},
+    detail:{zh:'把用户反馈转化为可复用的规则文件，让 Agent 在后续会话中持续遵守，形成个性化协作记忆。',en:'Turns user feedback into reusable rule files so agents keep improving across sessions.'},
+    tags:[['记忆','Memory'],['自动化','Automation']]
+  },
+  {
+    id:'awesome-claude-skills', name:{zh:'Awesome Claude Skills 合集',en:'Awesome Claude Skills'}, cat:'meta', rating:4.8, source:'GitHub', stars:'59.3k', addedAt:'2026-10-24',
+    url:'https://github.com/ComposioHQ/awesome-claude-skills',
+    desc:{zh:'1000+ 精选 Skills，涵盖文档、开发工具、数据分析与创意媒体。',en:'1000+ curated skills across docs, dev tools, data analysis and creative media.'},
+    detail:{zh:'社区维护的大型技能索引，分类清晰且持续更新，是寻找特定领域技能时最常先查的入口之一。',en:'A large, well-categorized community index and one of the first places to look for a domain-specific skill.'},
+    tags:[['精选列表','Curated'],['合集','Collection']]
+  },
+  {
+    id:'awesome-agent-skills', name:{zh:'Awesome Agent Skills',en:'Awesome Agent Skills'}, cat:'meta', rating:4.7, source:'GitHub', stars:'17.9k', addedAt:'2026-10-25',
+    url:'https://github.com/VoltAgent/awesome-agent-skills',
+    desc:{zh:'1100+ 官方与社区技能，来自 Anthropic、Google、Vercel、Stripe 等。',en:'1100+ official and community skills from Anthropic, Google, Vercel, Stripe and more.'},
+    detail:{zh:'跨平台技能索引，同时收录官方与团队贡献，适合对比不同厂商对同类任务的技能实现差异。',en:'Cross-platform index of official and community skills, useful for comparing how different teams implement similar tasks.'},
+    tags:[['精选列表','Curated'],['多平台','Multi-agent']]
+  },
+  {
+    id:'waza', name:{zh:'Waza 轻量工程习惯',en:'Waza'}, cat:'meta', rating:4.3, source:'GitHub', stars:'5k', addedAt:'2026-10-26',
+    url:'https://github.com/tw93/Waza',
+    desc:{zh:'把个人工程习惯转换成 Claude 技能，比 Superpowers 更轻量。',en:'Turn personal engineering habits into Claude skills, lighter than Superpowers.'},
+    detail:{zh:'面向个人项目的轻量技能集，规则简单、侵入性低，适合不想引入重型流程但又希望保持一致风格的小团队。',en:'Lightweight skills for personal projects—simple rules, low intrusion, ideal for small teams.'},
+    tags:[['轻量','Lightweight'],['工程习惯','Habits']]
+  },
+  {
+    id:'jg-skills', name:{zh:'中文个人技能仓库',en:'Chinese Skills Repo'}, cat:'meta', rating:4.3, source:'Gitee', stars:'—', addedAt:'2026-10-27',
+    url:'https://gitee.com/jg_kj/skills',
+    desc:{zh:'想清楚、MECE、评审团、交叉核对等英文主技能 + 中文入口。',en:'Think-clear, MECE, review squad and cross-check with Chinese wrappers.'},
+    detail:{zh:'采用“英文规范名 + 中文薄 wrapper”的双目录结构，兼容主流 Skill 规范同时提供显式中文命令，对中文用户很友好。',en:'Uses an English canonical name plus a thin Chinese wrapper, staying spec-compliant while offering explicit Chinese commands.'},
+    tags:[['中文','Chinese'],['Gitee','Gitee']]
+  },
+  {
+    id:'ppt-master', name:{zh:'PPT Master 可编辑演示',en:'PPT Master'}, cat:'presentation', rating:4.9, source:'GitHub', stars:'20+ 模板', addedAt:'2026-10-28',
+    url:'https://github.com/hugohe3/ppt-master',
+    desc:{zh:'AI 驱动的高质量 PPT 生成，支持 PDF/Word/Markdown 输入，输出原生可编辑 PPTX。',en:'AI-driven PPT generation from PDF/Word/Markdown into fully editable native PPTX.'},
+    detail:{zh:'采用策略师→图片师→执行师三角色协作，SVG→DrawingML 管线生成可点击编辑的幻灯片，内置 20+ 专业模板。强调「能讲比好看更重要」与「回头还能改」。',en:'Three-role workflow (strategist → image → executor) with an SVG→DrawingML pipeline producing editable slides and 20+ templates.'},
+    tags:[['PPT','PPT'],['可编辑','Editable'],['中文','Chinese']]
+  },
+  {
+    id:'guizang-ppt', name:{zh:'归藏 PPT 技能',en:'Guizang PPT Skill'}, cat:'presentation', rating:4.9, source:'GitHub', stars:'31k', addedAt:'2026-10-29',
+    url:'https://github.com/op7418/guizang-ppt-skill',
+    desc:{zh:'生成单文件 HTML 横向翻页网页 PPT，含杂志/瑞士双视觉系统与演讲者模式。',en:'Single-file HTML slide decks with magazine/Swiss visual systems and a presenter mode.'},
+    detail:{zh:'知名 AI 博主归藏开源，内置 10 种杂志风布局与 22 种瑞士风锁定版式，支持配图生成、多平台封面、演讲备注与排练计时，键盘/滚轮/触屏翻页。',en:'Open-sourced by creator Guizang: 10 magazine layouts, 22 Swiss layouts, image prompts, covers, speaker notes and rehearsal mode.'},
+    tags:[['网页PPT','Web PPT'],['演讲模式','Presenter'],['中文','Chinese']]
+  },
+  {
+    id:'mineru-pdf', name:{zh:'MinerU 高精度 PDF 解析',en:'MinerU PDF Parsing'}, cat:'document', rating:4.6, source:'GitHub', stars:'—', addedAt:'2026-10-30',
+    url:'https://github.com/hawkongz/mineru-pdf',
+    desc:{zh:'复杂 PDF 高精度解析：提取公式（LaTeX）、图片坐标图注、表格，支持双栏与扫描件 OCR。',en:'High-precision PDF parsing: LaTeX formulas, image captions, tables, dual-column and scanned OCR.'},
+    detail:{zh:'与官方 pdf 技能互补，专攻学术论文、含公式文档与扫描件，能正确还原阅读顺序与结构化内容，是文献数字化与知识库构建的有力补充。',en:'Complements the official pdf skill for academic papers, formula-heavy docs and scans, restoring reading order and structure.'},
+    tags:[['PDF','PDF'],['OCR','OCR'],['学术','Academic']]
+  },
+  {
+    id:'find-skills', name:{zh:'Find Skills 技能发现',en:'Find Skills'}, cat:'meta', rating:4.9, source:'GitHub', stars:'328.8k', addedAt:'2026-10-31',
+    url:'https://github.com/vercel-labs/skills',
+    desc:{zh:'技能界的「应用商店搜索」，按任务场景发现并安装合适的 Agent Skill。',en:'An app-store style search to discover and install the right agent skill for a task.'},
+    detail:{zh:'安装量最高的元技能之一。当你想找「有没有能帮我做 XX 的技能」时，它按场景检索、给出来源与安装命令，避免重复造轮子，也是新手的第一选择。',en:'One of the most-installed meta skills. Searches by scenario, returns sources and install commands so you never reinvent the wheel.'},
+    tags:[['技能发现','Discovery'],['元技能','Meta'],['必装','Must-have']]
+  },
+  {
+    id:'deep-skill-finder', name:{zh:'掘技 Deep Skill Finder',en:'Deep Skill Finder'}, cat:'meta', rating:4.4, source:'GitHub', stars:'50k+ Skills', addedAt:'2026-11-01',
+    url:'https://www.meyo.life/skill-finder',
+    desc:{zh:'Agent 接到任务时自动检索 5 万+ 技能库，推荐匹配当前任务的方法。',en:'Auto-searches a 50k+ skill library and recommends methods matching the current task.'},
+    detail:{zh:'装一次即可让 Agent 自己找技能：把「找哪个 Skill」交给自动化完成，适合不想逐个研究技能、希望开箱即用的用户。',en:'Install once and let the agent find skills itself—ideal for users who want results without studying each skill.'},
+    tags:[['技能发现','Discovery'],['自动化','Automation'],['中文','Chinese']]
+  },
+  {
+    id:'tmux-skill', name:{zh:'Tmux 会话管理',en:'Tmux Sessions'}, cat:'meta', rating:4.2, source:'Anthropic', stars:'137k', addedAt:'2026-11-02',
+    url:'https://github.com/anthropics/skills',
+    desc:{zh:'用 tmux 管理长时会话、后台任务与多窗格开发环境。',en:'Manage long-running sessions, background jobs and multi-pane dev environments with tmux.'},
+    detail:{zh:'帮助 Agent 在终端里安全地启动、附着与恢复会话，适合长时间构建、日志监听与并行任务，避免会话中断导致工作丢失。',en:'Helps agents safely start, attach and resume terminal sessions for long builds, log watching and parallel work.'},
+    tags:[['终端','Terminal'],['效率','Productivity']]
+  },
+  {
+    id:'web-design-guidelines', name:{zh:'网页设计审查指南',en:'Web Design Guidelines'}, cat:'frontend', rating:4.7, source:'GitHub', stars:'129k', addedAt:'2026-11-03',
+    url:'https://github.com/vercel-labs/skills',
+    desc:{zh:'审查网页设计质量与可访问性，给出可执行的改进建议。',en:'Review web design quality and accessibility with actionable improvements.'},
+    detail:{zh:'Vercel 官方设计审查技能，从层级、对比度、留白、响应式与无障碍等维度检查页面，常与 frontend-design 搭配使用形成「设计+验收」闭环。',en:'Vercel official review skill checking hierarchy, contrast, spacing, responsiveness and a11y—pairs with frontend-design.'},
+    tags:[['设计审查','Review'],['可访问性','A11y']]
+  },
+  {
+    id:'vercel-react-best', name:{zh:'Vercel React 最佳实践',en:'Vercel React Best Practices'}, cat:'frontend', rating:4.8, source:'GitHub', stars:'168.8k', addedAt:'2026-11-04',
+    url:'https://github.com/vercel-labs/skills',
+    desc:{zh:'React/Next.js 性能优化与代码规范的高频触发技能。',en:'High-frequency skill for React/Next.js performance and code conventions.'},
+    detail:{zh:'安装量最高的前端技能之一，把 Vercel 团队的性能规则（渲染、打包、数据获取）注入 Agent，让生成代码从一开始就符合生产标准。',en:'One of the most-installed frontend skills, injecting Vercel performance rules so generated code meets production standards.'},
+    tags:[['React','React'],['性能','Performance'],['官方','Official']]
+  },
+  {
+    id:'vercel-composition', name:{zh:'React 组合模式',en:'React Composition Patterns'}, cat:'frontend', rating:4.5, source:'GitHub', stars:'—', addedAt:'2026-11-05',
+    url:'https://github.com/vercel-labs/skills',
+    desc:{zh:'指导组件拆分、组合与复用，避免庞大臃肿的 React 组件。',en:'Guide component splitting, composition and reuse to avoid bloated React components.'},
+    detail:{zh:'沉淀复合组件、插槽、上下文等组合范式，让 Agent 生成结构清晰、易维护的组件树，适合中大型前端项目长期演进。',en:'Encodes compound components, slots and context patterns for clean, maintainable component trees.'},
+    tags:[['React','React'],['架构','Architecture']]
+  },
+  {
+    id:'sleek-mobile', name:{zh:'移动端精致 UI',en:'Sleek Mobile Apps'}, cat:'frontend', rating:4.3, source:'GitHub', stars:'—', addedAt:'2026-11-06',
+    url:'https://github.com/vercel-labs/skills',
+    desc:{zh:'为移动应用生成精致、符合平台规范的界面与交互。',en:'Generate polished, platform-compliant interfaces and interactions for mobile apps.'},
+    detail:{zh:'聚焦移动端手势、触控目标、安全区与动效规范，帮助 Agent 产出更接近原生体验的移动界面，适配 React Native 等技术栈。',en:'Focuses on gestures, touch targets, safe areas and motion for near-native mobile UX.'},
+    tags:[['移动端','Mobile'],['UI','UI']]
+  },
+  {
+    id:'ui-ux-pro-max', name:{zh:'UI/UX 设计智囊',en:'UI/UX Pro Max'}, cat:'design', rating:4.6, source:'GitHub', stars:'—', addedAt:'2026-11-07',
+    url:'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
+    desc:{zh:'内置 50+ 设计风格、161 套配色、57 组字体与 99 条 UX 指南。',en:'50+ design styles, 161 palettes, 57 font pairings and 99 UX guidelines.'},
+    detail:{zh:'提到配色、字体、组件样式时自动介入，覆盖 React、Next.js、Vue、SwiftUI、Flutter、Tailwind 等主流栈，是提升界面设计感的强力辅助技能。',en:'Auto-triggers on color, typography and component styling across React, Vue, SwiftUI, Flutter and Tailwind.'},
+    tags:[['UI/UX','UI/UX'],['配色','Palette'],['字体','Typography']]
+  },
+  {
+    id:'deepseek-eyes', name:{zh:'DeepSeek Eyes 识图',en:'DeepSeek Eyes'}, cat:'design', rating:4.2, source:'GitHub', stars:'—', addedAt:'2026-11-08',
+    url:'https://github.com/hawkongz/deepseek-eyes',
+    desc:{zh:'让不支持原图识图能力的模型也能「看懂」图片并返回中文描述。',en:'Let non-vision models understand images and return Chinese descriptions.'},
+    detail:{zh:'通过视觉模型桥接分析图片，适合搭配纯文本模型处理截图、设计稿与图表，扩展模型的多模态能力边界。',en:'Bridges a vision model to analyze screenshots, mockups and charts for text-only models.'},
+    tags:[['识图','Vision'],['中文','Chinese']]
+  },
+  {
+    id:'code-review-expert', name:{zh:'代码审查专家',en:'Code Review Expert'}, cat:'testing', rating:4.5, source:'GitHub', stars:'—', addedAt:'2026-11-09',
+    url:'https://github.com/vercel-labs/skills',
+    desc:{zh:'以资深工程师视角审查正确性、边界情况、安全与规范。',en:'Review correctness, edge cases, security and conventions like a senior engineer.'},
+    detail:{zh:'在人类看 diff 之前先过一遍，指出潜在缺陷与改进建议，每个功能完成后运行可让代码库持续保持健康。',en:'Runs before humans read the diff, flagging defects and improvements to keep the codebase healthy.'},
+    tags:[['代码审查','Review'],['质量','Quality']]
+  },
+  {
+    id:'audit-website', name:{zh:'站点审计',en:'Audit Website'}, cat:'testing', rating:4.4, source:'GitHub', stars:'—', addedAt:'2026-11-10',
+    url:'https://github.com/vercel-labs/skills',
+    desc:{zh:'对站点做性能、SEO、可访问性与最佳实践的自动化审计。',en:'Automated audits of performance, SEO, accessibility and best practices.'},
+    detail:{zh:'按场景安装的验证类技能，输出分项评分与修复清单，适合前端与运营在上线前做一次全面体检。',en:'Outputs scored categories and a fix checklist—a full pre-launch health check for front-end and ops.'},
+    tags:[['审计','Audit'],['SEO','SEO']]
+  },
+  {
+    id:'agent-browser', name:{zh:'Agent Browser 浏览器自动化',en:'Agent Browser'}, cat:'browser', rating:4.8, source:'Anthropic', stars:'328k', addedAt:'2026-11-11',
+    url:'https://github.com/vercel-labs/agent-browser',
+    desc:{zh:'让 Agent 真正操作浏览器：打开页面、点击、填表、截图与验证交互。',en:'Let agents actually drive a browser: navigate, click, fill, screenshot and verify flows.'},
+    detail:{zh:'十大必装技能之一，为 coding agent 提供可靠的浏览器自动化能力，常用于端到端验证「页面是否真的能用」，补充纯测试脚本无法覆盖的交互检查。',en:'A top-10 must-install skill providing reliable browser automation so agents can verify that pages actually work.'},
+    tags:[['浏览器','Browser'],['自动化','Automation'],['验证','E2E']]
+  },
+  {
+    id:'browser-use', name:{zh:'Browser Use 智能浏览',en:'Browser Use'}, cat:'browser', rating:4.5, source:'GitHub', stars:'—', addedAt:'2026-11-12',
+    url:'https://github.com/browser-use/browser-use',
+    desc:{zh:'让 AI 自主浏览网页、提取信息并完成多步骤在线任务。',en:'Let AI browse autonomously, extract information and complete multi-step web tasks.'},
+    detail:{zh:'把网页操作抽象成可供 Agent 调用的高级能力，适用于信息搜集、表单填写与跨站点流程自动化，是浏览器自动化类的热门选择。',en:'Abstracts web actions into agent-callable capabilities for research, form filling and cross-site workflows.'},
+    tags:[['浏览器','Browser'],['爬虫','Crawling'],['自动化','Automation']]
+  },
+  {
+    id:'remotion-best', name:{zh:'Remotion 代码化视频',en:'Remotion Best Practices'}, cat:'video', rating:4.8, source:'GitHub', stars:'112.6k', addedAt:'2026-11-13',
+    url:'https://github.com/remotion-dev/skills',
+    desc:{zh:'用 React 代码制作可编辑、可渲染的视频，官方最佳实践技能。',en:'Create editable, renderable videos with React code—official best practices.'},
+    detail:{zh:'Remotion 官方 12 个技能套件，覆盖工程创建、时间轴动画、字幕、Studio 预览与 MP4 渲染。视频是可继续修改的组件工程，适合片头、数据可视化与批量模板化短视频。',en:'Official 12-skill suite covering project creation, timeline animation, captions, Studio preview and MP4 rendering.'},
+    tags:[['视频','Video'],['React','React'],['动画','Motion']]
+  },
+  {
+    id:'codegraph', name:{zh:'CodeGraph 语义代码地图',en:'CodeGraph'}, cat:'data', rating:4.6, source:'GitHub', stars:'—', addedAt:'2026-11-14',
+    url:'https://github.com/colbymchenry/codegraph',
+    desc:{zh:'语义级代码地图，让 Agent 拥有全局视野，减少 70% 工具调用。',en:'Semantic code map giving agents a global view, cutting tool calls by ~70%.'},
+    detail:{zh:'100% 本地运行，避免反复搜索与读取文件，实测工具调用减少约 70%、Token 成本下降约 35%。大型项目中先在目录运行 codegraph init -i 即可启用。',en:'Runs 100% locally to avoid repeated file reads—about 70% fewer tool calls and 35% lower token cost.'},
+    tags:[['代码分析','Code Analysis'],['省Token','Token Saver']]
+  },
+  {
+    id:'understand-anything', name:{zh:'Understand Anything 知识图谱',en:'Understand Anything'}, cat:'data', rating:4.5, source:'GitHub', stars:'—', addedAt:'2026-11-15',
+    url:'https://github.com/Lum1104/Understand-Anything',
+    desc:{zh:'把任意代码库/知识库转成可问答的交互式知识图谱。',en:'Turn any codebase or knowledge base into an interactive, queryable knowledge graph.'},
+    detail:{zh:'5 个 Agent 流水线结合静态分析与 LLM 语义理解，可视化文件、函数、类的依赖，支持自然语言问答、Diff 影响分析与架构分层展示。',en:'Five agent pipelines combine static analysis and LLM semantics for dependency graphs, Q&A and architecture views.'},
+    tags:[['知识图谱','Knowledge Graph'],['代码分析','Code Analysis']]
+  },
+  {
+    id:'codebase-to-course', name:{zh:'代码库转互动课程',en:'Codebase to Course'}, cat:'research', rating:4.4, source:'GitHub', stars:'—', addedAt:'2026-11-16',
+    url:'https://github.com/anthropics/skills',
+    desc:{zh:'把任意代码库转成带滚动导航、动画与测验的单页 HTML 课程。',en:'Turn any codebase into a single-page HTML course with navigation, visuals and quizzes.'},
+    detail:{zh:'适合用代码库做教学材料，或快速理解陌生项目：自动生成代码对照讲解、嵌入式测验与可视化，把「读代码」变成「上课」。',en:'Great for teaching materials or onboarding: auto-generates side-by-side explanations, quizzes and visuals.'},
+    tags:[['教学','Teaching'],['课程','Course'],['可视化','Visual']]
+  },
+  {
+    id:'summarize', name:{zh:'Summarize 信息压缩',en:'Summarize'}, cat:'research', rating:4.6, source:'Anthropic', stars:'137k', addedAt:'2026-11-17',
+    url:'https://github.com/anthropics/skills',
+    desc:{zh:'把长文档、对话与资料压缩成结构化摘要，降低上下文消耗。',en:'Compress long docs, conversations and materials into structured summaries.'},
+    detail:{zh:'十大必装技能之一，用于信息压缩与上下文管理：保留关键结论与依据，剔除冗余，让长会话与海量资料仍可控。',en:'A top-10 must-install skill for information compression and context management.'},
+    tags:[['摘要','Summary'],['省Token','Token Saver']]
+  },
+  {
+    id:'hv-analysis', name:{zh:'HV 深度拆解分析',en:'HV Analysis'}, cat:'writing', rating:4.3, source:'GitHub', stars:'—', addedAt:'2026-11-18',
+    url:'https://github.com/KKKKhazix/khazix-skills/tree/main/hv-analysis',
+    desc:{zh:'把话题拆成背景、变化、用户关切与可写角度，适合选题与产品拆解。',en:'Break a topic into background, changes, user concerns and writable angles.'},
+    detail:{zh:'自媒体与内容创作者常用的分析技能，适合知乎长回答、产品拆解与现象解读的前置思考，帮助「先把问题想清楚」再动笔。',en:'Popular with creators for topic analysis, product breakdowns and long-form Q&A preparation.'},
+    tags:[['选题','Topic'],['拆解','Analysis'],['自媒体','Creator']]
+  },
+  {
+    id:'cloudflare-skills', name:{zh:'Cloudflare 官方技能',en:'Cloudflare Skills'}, cat:'cloud', rating:4.6, source:'GitHub', stars:'7 skills', addedAt:'2026-11-19',
+    url:'https://github.com/cloudflare/skills',
+    desc:{zh:'Cloudflare 官方技能：Agents SDK、Durable Objects、Wrangler 等。',en:'Official Cloudflare skills: Agents SDK, Durable Objects, Wrangler and more.'},
+    detail:{zh:'面向边缘计算与无服务器开发的官方技能集，指导 Agent 正确使用 Cloudflare 产品与 CLI，减少因 API 版本变化导致的错误。',en:'Official skills for edge and serverless development, guiding correct use of Cloudflare products and CLI.'},
+    tags:[['Cloudflare','Cloudflare'],['边缘计算','Edge'],['官方','Official']]
+  },
+  {
+    id:'supabase-postgres', name:{zh:'Supabase/Postgres 最佳实践',en:'Supabase Postgres Skills'}, cat:'cloud', rating:4.5, source:'GitHub', stars:'—', addedAt:'2026-11-20',
+    url:'https://github.com/supabase/agent-skills',
+    desc:{zh:'数据库建模、RLS 策略与 Postgres 查询的官方最佳实践。',en:'Official best practices for data modeling, RLS policies and Postgres queries.'},
+    detail:{zh:'后端/平台治理类技能，帮助 Agent 设计安全的表结构、行级安全策略与高效查询，避免常见的数据结构与安全陷阱。',en:'Backend governance skill for safe schemas, row-level security and efficient queries.'},
+    tags:[['数据库','Database'],['Supabase','Supabase'],['后端','Backend']]
+  },
+  {
+    id:'azure-observability', name:{zh:'Azure 可观测性',en:'Azure Observability'}, cat:'cloud', rating:4.3, source:'GitHub', stars:'61k', addedAt:'2026-11-21',
+    url:'https://github.com/Azure/agent-skills',
+    desc:{zh:'Azure 监控、日志与可观测性配置的运维技能。',en:'Ops skill for Azure monitoring, logging and observability setup.'},
+    detail:{zh:'面向云平台的监控与告警配置，指导 Agent 正确接入 Azure 可观测性服务，适合 DevOps 与 SRE 场景的自动化运维。',en:'Guidance for Azure monitoring and alerting, suited to DevOps and SRE automation.'},
+    tags:[['Azure','Azure'],['监控','Monitoring'],['DevOps','DevOps']]
+  },
+  {
+    id:'redis-skills', name:{zh:'Redis Agent 技能',en:'Redis Agent Skills'}, cat:'cloud', rating:4.3, source:'GitHub', stars:'—', addedAt:'2026-11-22',
+    url:'https://github.com/redis/agent-skills',
+    desc:{zh:'Redis 数据结构、缓存策略与性能优化的官方技能。',en:'Official Redis skills for data structures, caching strategies and performance.'},
+    detail:{zh:'帮助 Agent 正确使用 Redis 缓存、过期策略与数据结构，避免缓存穿透、雪崩等常见问题，是后端平台治理类的实用补充。',en:'Helps agents use Redis caching, expiry and data structures correctly, avoiding common pitfalls.'},
+    tags:[['Redis','Redis'],['缓存','Cache'],['后端','Backend']]
+  },
+  {
+    id:'diagram-design', name:{zh:'Diagram Design 编辑级图表',en:'Diagram Design'}, cat:'design', rating:5.0, source:'GitHub', stars:'79.8k', addedAt:'2026-11-23',
+    url:'https://github.com/cathrynlavery/diagram-design',
+    refUrl:'https://devpress.csdn.net/v1/article/detail/163856931',
+    desc:{zh:'用自然语言生成自包含 HTML/SVG 的出版级编辑图表，告别千篇一律的 Mermaid 风格。',en:'Turn prompts into self-contained, publication-grade editable HTML/SVG diagrams.'},
+    detail:{zh:'设计师 Cathryn Lavery 出品，内置 40+ 种图型规范并各有浅色/深色/编辑变体，把强调色、视觉密度、留白等设计判断写进技能；支持 60 秒品牌配色 onboarding，可重绘已有 draw.io / Mermaid / Excalidraw 图，跨 Claude Code、Cursor、Codex 等宿主通用。',en:'Built by a designer: 40+ diagram types with light/dark/editable variants, brand onboarding in 60 seconds, and re-drawing of existing Mermaid/draw.io files across all major agent hosts.'},
+    tags:[['图表','Diagram'],['SVG','SVG'],['设计系统','Design System']]
+  },
+  {
+    id:'html-ppt-skill', name:{zh:'HTML PPT 工作室',en:'HTML PPT Studio'}, cat:'presentation', rating:4.9, source:'GitHub', stars:'5.4k', addedAt:'2026-11-24',
+    url:'https://github.com/lewislulu/html-ppt-skill',
+    refUrl:'https://cloud.tencent.com.cn/developer/article/2681352',
+    desc:{zh:'让 AI 做出专业级 HTML 演示文稿：36 套主题、31 种布局、47 个动效与演讲者模式。',en:'Professional HTML slide decks: 36 themes, 31 layouts, 47 animations and a presenter mode.'},
+    detail:{zh:'纯静态 HTML/CSS/JS 无需构建，每个预览卡片用 iframe 加载同一份 deck 实现像素级预览；按 S 键开启演讲者模式（当前页/下一页/逐字稿/计时器），支持投资人 pitch、小红书图文、学术论文等多种成套模板。',en:'Zero-build static HTML/CSS/JS with pixel-perfect iframe previews and an S-key presenter mode; includes pitch decks, social posts and academic templates.'},
+    tags:[['网页PPT','Web PPT'],['演讲者模式','Presenter'],['中文','Chinese']]
+  },
+  {
+    id:'claude-mem', name:{zh:'Claude 跨会话记忆',en:'Claude Mem'}, cat:'meta', rating:4.7, source:'GitHub', stars:'63k', addedAt:'2026-11-25',
+    url:'https://github.com/thedotmack/claude-mem',
+    refUrl:'https://m.toutiao.com/article/7630474373593383430',
+    desc:{zh:'自动记录 Claude 每次工作，下次启动自动加载项目偏好与踩坑经验。',en:'Auto-records each session and reloads project preferences and lessons next time.'},
+    detail:{zh:'今日头条博主实测强推的「基础件」：把项目偏好、常见问题与常用写法沉淀下来，免去每次新会话重复介绍项目，显著降低 Token 消耗。',en:'A community-recommended baseline skill that persists project context across sessions to save tokens.'},
+    tags:[['记忆','Memory'],['Token 优化','Token Saver'],['必备','Must-have']]
+  },
+  {
+    id:'hermes-agent', name:{zh:'Hermes Agent 本地智能体',en:'Hermes Agent'}, cat:'meta', rating:4.6, source:'GitHub', stars:'101k', addedAt:'2026-11-26',
+    url:'https://github.com/NousResearch/hermes-agent',
+    refUrl:'https://m.toutiao.com/article/7630474373593383430',
+    desc:{zh:'会自我进化的本地 AI 框架，四层记忆，每完成一个任务沉淀成专属技能。',en:'Self-evolving local AI framework with four-layer memory that distills tasks into skills.'},
+    detail:{zh:'2026 年 GitHub Trending 热门项目，支持 200+ 模型切换（Ollama 本地 / OpenAI / Claude / DeepSeek），本地部署免费、8GB 内存可跑，跨平台使用，适合追求 Token 自由的用户。',en:'Trending local AI framework with 200+ model support, free local deployment and personal skill distillation.'},
+    tags:[['本地 AI','Local AI'],['记忆','Memory'],['自进化','Self-evolving']]
+  },
+  {
+    id:'routing-llm', name:{zh:'RouteLLM 智能模型路由',en:'RouteLLM'}, cat:'cloud', rating:4.4, source:'GitHub', stars:'4.8k', addedAt:'2026-11-27',
+    url:'https://github.com/lm-sys/RouteLLM',
+    refUrl:'https://m.toutiao.com/article/7630474373593383430',
+    desc:{zh:'按任务复杂度自动选择模型：简单任务走便宜模型，复杂推理走强模型。',en:'Route requests to cheap or strong models automatically by task complexity.'},
+    detail:{zh:'LMSYS 出品的模型路由框架，实测可降本约 80% 且质量几乎无损；兼容 OpenAI API 格式，改一行 base_url 即可接入，适合 Agent 大规模调用场景。',en:'LMSYS model router cutting cost ~80% with near-equal quality, OpenAI-API compatible.'},
+    tags:[['模型路由','Routing'],['降本','Cost Saving'],['LLM','LLM']]
+  },
+  {
+    id:'awesome-agent-tools', name:{zh:'Agent 工具大全',en:'Awesome Agent Tools'}, cat:'meta', rating:4.4, source:'GitHub', stars:'12k', addedAt:'2026-11-28',
+    url:'https://github.com/Awakehsh/awesome-agent-tools',
+    refUrl:'https://m.toutiao.com/article/7630474373593383430',
+    desc:{zh:'精选 MCP 服务器、Skills 与工具集合，跨平台一键安装。',en:'Curated MCP servers, skills and tools with cross-platform one-click install.'},
+    detail:{zh:'做 Agent 开发必收藏的资源合集，覆盖文件操作、网页抓取、数据库查询等常见能力，支持 Claude Code、Codex、Cursor、Windsurf 等工具。',en:'A curated collection covering file ops, web scraping and database queries across major agent hosts.'},
+    tags:[['工具合集','Collection'],['MCP','MCP'],['精选','Curated']]
+  },
+  {
+    id:'awesome-llm-apps', name:{zh:'LLM 应用案例集',en:'Awesome LLM Apps'}, cat:'coding', rating:4.5, source:'GitHub', stars:'106k', addedAt:'2026-11-29',
+    url:'https://github.com/Shubhamsaboo/awesome-llm-apps',
+    refUrl:'https://m.toutiao.com/article/7630474373593383430',
+    desc:{zh:'聚合 RAG、多智能体团队、AI Agent 等可直接运行的 LLM 应用案例。',en:'Run-ready LLM app examples: RAG, multi-agent teams and AI agents.'},
+    detail:{zh:'以 Python/JavaScript 为主，每个案例都能直接运行、稍作修改即可用于自己的项目，是学习 AI 应用落地的高质量参考库。',en:'Python/JavaScript examples that run out of the box and are easy to adapt to real projects.'},
+    tags:[['案例集','Examples'],['RAG','RAG'],['多智能体','Multi-agent']]
+  },
+  {
+    id:'system-prompts', name:{zh:'主流 AI 工具系统提示词',en:'AI Tools System Prompts'}, cat:'research', rating:4.6, source:'GitHub', stars:'136k', addedAt:'2026-11-30',
+    url:'https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools',
+    refUrl:'https://m.toutiao.com/article/7630474373593383430',
+    desc:{zh:'收录 30+ 主流 AI 工具的系统提示词，学习 Prompt Engineering 的一手资料。',en:'System prompts of 30+ AI tools—primary material for learning prompt engineering.'},
+    detail:{zh:'包含 Claude Code、Cursor、Devin、Windsurf 等产品的内部 Prompt；今日头条博主评价「学 Prompt 最好的方式不是看教程，而是看顶级产品怎么写」。',en:'Includes internal prompts from Claude Code, Cursor, Devin and Windsurf, as featured in a Toutiao recommendation.'},
+    tags:[['提示词','Prompt'],['研究','Research'],['学习','Learning']]
+  },
+  {
+    id:'markitdown', name:{zh:'MarkItDown 格式转换',en:'MarkItDown'}, cat:'document', rating:4.6, source:'GitHub', stars:'—', addedAt:'2026-12-01',
+    url:'https://github.com/microsoft/markitdown',
+    refUrl:'https://www.v2code.ai/post/claude-code-research-skills',
+    desc:{zh:'微软出品的格式转换技能，把 PDF、Word、HTML、音频等转为 Markdown。',en:'Microsoft tool converting PDF, Word, HTML, audio and more into Markdown.'},
+    detail:{zh:'调研与信息处理类常用技能，把各种文档统一转为对 LLM 友好的 Markdown，便于后续摘要、检索与知识库构建，常与 deep-research、summarize 搭配使用。',en:'A research-workflow staple that normalizes documents into LLM-friendly Markdown.'},
+    tags:[['格式转换','Conversion'],['微软','Microsoft'],['调研','Research']]
+  },
+  {
+    id:'firecrawl', name:{zh:'Firecrawl 网页抓取',en:'Firecrawl'}, cat:'research', rating:4.6, source:'GitHub', stars:'—', addedAt:'2026-12-02',
+    url:'https://github.com/mendableai/firecrawl',
+    refUrl:'https://www.v2code.ai/post/claude-code-research-skills',
+    desc:{zh:'把网站转为 LLM 可用的结构化数据，用于深度调研与网页信息抓取。',en:'Turn websites into LLM-ready structured data for deep research and scraping.'},
+    detail:{zh:'调研类技能推荐组合之一，适合技术选型时读文档、看 issue 与实践贴，让 Agent 从「只会写代码」变成「会查、会读、会摘」。',en:'A recommended research skill for reading docs, issues and real-world posts during tech selection.'},
+    tags:[['网页抓取','Scraping'],['调研','Research'],['LLM 数据','LLM Data']]
+  },
+  {
+    id:'design-doc-mermaid', name:{zh:'Design Doc Mermaid',en:'Design Doc Mermaid'}, cat:'design', rating:4.5, source:'GitHub', stars:'44k 安装', addedAt:'2026-12-03',
+    url:'https://skills.sh/',
+    refUrl:'https://skillselion.com/zh/guides/diagram-design-skill-claude-code-guide',
+    desc:{zh:'生成可在 PR 中做文本 diff 的 Mermaid 设计图，适合工程文档协作。',en:'Generate text-diffable Mermaid diagrams for design docs in pull requests.'},
+    detail:{zh:'当需要在代码评审里直接对图表做版本对比时，比图片型图表更合适；被图表技能指南列为 diagram-design 的工程向替代方案。',en:'Preferred over image diagrams when a diagram must be diffed in code review, per a diagram-skill guide.'},
+    tags:[['Mermaid','Mermaid'],['文档','Docs'],['工程','Engineering']]
+  },
+  {
+    id:'skillspector', name:{zh:'SkillSpector 技能安全扫描',en:'SkillSpector'}, cat:'security', rating:4.9, source:'GitHub', stars:'27k', addedAt:'2026-12-04',
+    url:'https://github.com/NVIDIA/SkillSpector',
+    refUrl:'https://m.toutiao.com/article/7716420286207345152',
+    desc:{zh:'英伟达开源的技能安全扫描器，安装前检测提示词注入、数据外泄与供应链风险。',en:'NVIDIA’s security scanner for agent skills—detect prompt injection, exfiltration and supply-chain risks before install.'},
+    detail:{zh:'NVIDIA 验证技能流水线的一环，71 种检测模式覆盖 17 类风险（提示注入、权限提升、内存投毒、MCP 工具投毒等），支持 CLI/MCP/Docker 多种用法。研究显示 26.1% 技能含漏洞、5.2% 有恶意意图，装技能前先扫一遍很有必要。',en:'Part of NVIDIA’s verified-skills pipeline: 71 patterns across 17 risk categories, CLI/MCP/Docker ready. Research found 26.1% of skills vulnerable.'},
+    tags:[['安全扫描','Scanner'],['NVIDIA','NVIDIA'],['供应链','Supply Chain']]
+  },
+  {
+    id:'nature-skills', name:{zh:'Nature Skills 科研技能库',en:'Nature Skills'}, cat:'academic', rating:4.8, source:'GitHub', stars:'22.3k', addedAt:'2026-12-05',
+    url:'https://github.com/Yuan1z0825/nature-skills',
+    refUrl:'https://baike.baidu.com/item/Nature%20Skills/68638488',
+    desc:{zh:'面向 Nature/CNS 论文全流程的开源科研技能库，内置 18 项技能。',en:'Open research skill library covering the full Nature/CNS paper workflow with 18 skills.'},
+    detail:{zh:'上海交大博士开源，路由式 SKILL.md 架构，覆盖论文写作、润色、审稿模拟、返修回复、科研绘图、引用检索与专利转化；规则源自已发表论文与期刊投稿指南，而非泛泛的风格直觉。',en:'Open-sourced by a SJTU PhD: routing SKILL.md architecture for writing, polishing, reviewer simulation, figures and citations—rules derived from primary sources.'},
+    tags:[['科研','Academic'],['论文','Paper'],['Nature','Nature']]
+  },
+  {
+    id:'qinyan-academic', name:{zh:'沁言学术科研 Skills',en:'Qinyan Academic Skills'}, cat:'academic', rating:4.6, source:'GitHub', stars:'187 skills', addedAt:'2026-12-06',
+    url:'https://github.com/LeonChaoX/qinyan-academic-skills',
+    desc:{zh:'18 个领域 187 个科研 Skill，重点提供 Nature 风格写作与投稿前评审工作流。',en:'187 academic skills across 18 domains, with a Nature-style writing and pre-submission review workflow.'},
+    detail:{zh:'由五个技能组成的 Nature 风格科学写作套件：证据驱动初稿、语言精修、可追溯审稿意见、可复现多面板图件、统计报告审计，适合科研团队系统性使用。',en:'A five-skill Nature-style suite: evidence-based drafting, polishing, traceable reviews, reproducible figures and statistics audits.'},
+    tags:[['科研','Academic'],['写作','Writing'],['统计','Statistics']]
+  },
+  {
+    id:'minimax-skills', name:{zh:'MiniMax 官方开发技能库',en:'MiniMax Skills'}, cat:'frontend', rating:4.7, source:'GitHub', stars:'—', addedAt:'2026-12-07',
+    url:'https://github.com/MiniMax-AI/skills',
+    refUrl:'http://www.baidu.com/link?url=ttocuJr4UiWd8UG_pSF65mDAr3quTdE_X8InqTjudEVWLCIyVkznmphdwPlNqn1AwMZINVUO3sSKrtsJLkt_Sa',
+    desc:{zh:'MiniMax 官方出品的开发技能库，覆盖前端、全栈、Android、iOS 与着色器。',en:'Official MiniMax dev skills for frontend, fullstack, Android, iOS and shaders.'},
+    detail:{zh:'把结构化的生产级开发指导注入 Agent：前端含电影级动画与 AIDA 文案，全栈含 REST 设计与认证流程，另有 GIF 贴纸、AIGC 媒体生成等技能，支持 Claude Code/Cursor/Codex。',en:'Production-grade dev guidance: cinematic frontend animation, fullstack architecture, native mobile, shaders and AIGC media skills.'},
+    tags:[['官方','Official'],['全栈','Fullstack'],['AIGC','AIGC']]
+  },
+  {
+    id:'unitree-robotskills', name:{zh:'宇树 RobotSkills 机器人技能库',en:'Unitree RobotSkills'}, cat:'robotics', rating:4.7, source:'GitHub', stars:'Apache-2.0', addedAt:'2026-12-08',
+    url:'https://github.com/unitreerobotics/unitree_robotskills',
+    refUrl:'https://www.ithome.com/1/040/732.htm',
+    desc:{zh:'宇树官方开源的机器人技能库，一个技能就是一个 SKILL.md，接入 Agent 即可控制机器人。',en:'Unitree’s official robot skill library—each skill is a SKILL.md that agents can load to drive real robots.'},
+    detail:{zh:'技能由 SKILL.md 与感知/运动控制代码组成，经 Unitree SDK2/DDS 控制真机，已在 R1-D、R1-7a、G1-D 等机型实测；支持绘画、下棋、整理桌面等任务，无需采集数据或重新训练模型。',en:'Skills pair SKILL.md with perception/motion code over Unitree SDK2/DDS, tested on real robots—drawing, chess, desk tidying without retraining.'},
+    tags:[['机器人','Robotics'],['具身智能','Embodied AI'],['官方','Official']]
+  },
+  {
+    id:'agent-cast', name:{zh:'Agent Cast 多模型协作',en:'Agent Cast'}, cat:'meta', rating:4.6, source:'GitHub', stars:'23.7k', addedAt:'2026-12-09',
+    url:'https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast',
+    refUrl:'https://github.com/KKKKhazix/khazix-skills',
+    desc:{zh:'让你正在用的 AI 助手随时叫电脑上其他 AI 一起出方案、看方案、审改动。',en:'Let your current AI summon other local AIs to co-design, review and critique changes.'},
+    detail:{zh:'卡兹克开源技能合集中最受欢迎的一个：把多模型协作变成一句话就能触发的工作流，适合需要交叉验证方案、让不同模型互相 Review 的复杂任务。',en:'The most popular skill in Khazix’s collection: turn multi-model collaboration into a one-line workflow for cross-checking plans and reviews.'},
+    tags:[['多模型协作','Multi-model'],['中文','Chinese'],['合集','Collection']]
+  },
+  {
+    id:'leader-goal', name:{zh:'Leader 目标定义',en:'Leader / Goal'}, cat:'meta', rating:4.5, source:'GitHub', stars:'23.7k', addedAt:'2026-12-10',
+    url:'https://github.com/KKKKhazix/khazix-skills/tree/main/leader',
+    refUrl:'https://github.com/KKKKhazix/khazix-skills',
+    desc:{zh:'把一句模糊想法定义成清晰目标，让 AI 拿着它自主跑几个小时直到完成。',en:'Turn a vague idea into a crisp goal brief for hours of autonomous agent work.'},
+    detail:{zh:'卡兹克技能合集里的规划类技能，产出可直接用于 /goal 或长时自治模式的目标说明，减少Agent 长时间跑偏的概率。',en:'A planning skill producing goal briefs for /goal and long autonomous runs, reducing agent drift.'},
+    tags:[['目标规划','Planning'],['自治','Autonomous'],['中文','Chinese']]
+  },
+  {
+    id:'storage-analyzer', name:{zh:'Storage Analyzer 磁盘清理',en:'Storage Analyzer'}, cat:'office', rating:4.5, source:'GitHub', stars:'23.7k', addedAt:'2026-12-11',
+    url:'https://github.com/KKKKhazix/khazix-skills/tree/main/storage-analyzer',
+    refUrl:'https://github.com/KKKKhazix/khazix-skills',
+    desc:{zh:'一句话扫描整机磁盘，三色分级给清理决策，网页上一键移废纸篓。',en:'Scan a whole disk, triage files by color and move junk to trash from a web report.'},
+    detail:{zh:'跨平台技能（Mac/Windows/Linux），生成交互式 HTML 清理报告，把「哪些文件占空间、哪些能删」讲清楚，适合定期给开发机做体检。',en:'Cross-platform skill generating an interactive HTML cleanup report with three-color ratings.'},
+    tags:[['磁盘清理','Cleanup'],['效率','Utility'],['中文','Chinese']]
+  },
+  {
+    id:'neat-freak', name:{zh:'Neat Freak 文档对齐',en:'Neat Freak'}, cat:'meta', rating:4.5, source:'GitHub', stars:'23.7k', addedAt:'2026-12-12',
+    url:'https://github.com/KKKKhazix/khazix-skills/tree/main/neat-freak',
+    refUrl:'https://github.com/KKKKhazix/khazix-skills',
+    desc:{zh:'干完活跑一下 /neat，自动对齐项目文档、CLAUDE.md 与 Agent 记忆。',en:'Run /neat after a task to sync docs, CLAUDE.md and agent memory with what changed.'},
+    detail:{zh:'卡兹克合集里的「洁癖」技能：审查规则是否真的被执行，把代码改动与文档、记忆保持一致，避免项目越做越乱。',en:'A tidy-up skill that audits rule compliance and keeps code, docs and memory in sync.'},
+    tags:[['文档对齐','Sync'],['记忆','Memory'],['中文','Chinese']]
+  },
+  {
+    id:'aihot', name:{zh:'AI HOT 资讯查询',en:'AI HOT Digest'}, cat:'research', rating:4.3, source:'GitHub', stars:'23.7k', addedAt:'2026-12-13',
+    url:'https://github.com/KKKKhazix/khazix-skills/tree/main/aihot',
+    refUrl:'https://github.com/KKKKhazix/khazix-skills',
+    desc:{zh:'让 Agent 一句话拿到每日 AI HOT 日报和全部 AI 动态，无需 API Key。',en:'Fetch the daily AI HOT digest and latest AI news in one line, no API key needed.'},
+    detail:{zh:'来自卡兹克开源合集，把资讯获取封装成结构化指令，适合需要每天跟踪 AI 行业动态的开发者与内容创作者。',en:'A skill from Khazix’s collection that wraps news retrieval into a structured instruction.'},
+    tags:[['AI 资讯','News'],['每日速览','Digest'],['中文','Chinese']]
+  },
+  {
+    id:'khazix-writer', name:{zh:'卡兹克写作',en:'Khazix Writer'}, cat:'writing', rating:4.4, source:'GitHub', stars:'23.7k', addedAt:'2026-12-14',
+    url:'https://github.com/KKKKhazix/khazix-skills/tree/main/khazix-writer',
+    refUrl:'https://github.com/KKKKhazix/khazix-skills',
+    desc:{zh:'装好后 Agent 用卡兹克的口吻和节奏写公众号长文。',en:'Make the agent write long-form WeChat articles in Khazix’s voice and rhythm.'},
+    detail:{zh:'把个人写作风格、段落节奏与表达习惯固化成技能，适合想让 AI 产出「像真人博主」而非 AI 汇总腔的长文场景。',en:'Encodes a personal writing voice and pacing so AI outputs feel human rather than generic.'},
+    tags:[['公众号','WeChat'],['长文','Long-form'],['中文','Chinese']]
+  },
+  {
+    id:'k-skill', name:{zh:'K-Skill 韩国生活技能包',en:'K-Skill'}, cat:'meta', rating:4.7, source:'GitHub', stars:'8.7k', addedAt:'2026-12-14',
+    url:'https://github.com/NomaDamas/k-skill',
+    refUrl:'https://aiproducthub.cn/s/19008.html',
+    desc:{zh:'把韩国本地服务封装成 Agent 可调用的技能集合，覆盖交通、政务、购物与行情查询。',en:'A skill pack that wraps Korean local services into agent-callable skills for transit, government, shopping and market data.'},
+    detail:{zh:'由 NomaDamas 社区维护，包含 KTX、Coupang、股市、法律、天气等大量单目录技能，支持 Claude Code、Codex、OpenCode 等客户端，通过 npx skills add 安装。',en:'Maintained by the NomaDamas community, this pack includes KTX, Coupang, stock, legal and weather skills for Claude Code, Codex and OpenCode via npx skills add.'},
+    tags:[['韩国服务','Korea'],['生活自动化','Daily Life'],['技能合集','Collection']]
+  },
+  {
+    id:'socratic-tutor', name:{zh:'苏格拉底式导师',en:'Socratic Tutor'}, cat:'research', rating:4.8, source:'GitHub', stars:'18.8k', addedAt:'2026-12-14',
+    url:'https://github.com/janestreet/agent_skills/tree/master/socratic-tutor',
+    refUrl:'https://wsq.be/?p=5616',
+    desc:{zh:'先诊断学习者水平，再生成技能地图、间隔复习与考核的苏格拉底式教学流程。',en:'Diagnoses learner level, then builds a skill map, spaced repetition plan and assessment in a Socratic teaching flow.'},
+    detail:{zh:'Jane Street 首个公开 Agent Skill，用一个 SKILL.md 传达如何当老师：先做 0-5 级能力诊断，再安排复习节奏，最后用提问检验掌握程度，适合学习与培训场景。',en:'The first public Agent Skill from Jane Street: a single SKILL.md that teaches agents to diagnose ability on a 0-5 scale, schedule reviews and verify mastery through questions.'},
+    tags:[['教学','Tutoring'],['学习','Learning'],['官方','Official']]
+  },
+  {
+    id:'modern-web-guidance', name:{zh:'现代 Web 最佳实践指南',en:'Modern Web Guidance'}, cat:'frontend', rating:4.9, source:'GitHub', stars:'30.6k', addedAt:'2026-12-14',
+    url:'https://github.com/GoogleChrome/modern-web-guidance/tree/main/skills/modern-web-guidance',
+    refUrl:'https://wpnews.pro/news/google-meta-and-obsidian-put-coding-agent-skills-on-githubs-trending-list',
+    desc:{zh:'让编码 Agent 使用最新 Web 平台能力与浏览器兼容性数据，而不是过时写法。',en:'Keeps coding agents on current web platform APIs and browser compatibility data instead of outdated patterns.'},
+    detail:{zh:'Google Chrome 团队出品的官方技能，覆盖 CSS 布局、表单、性能、无障碍与浏览器内置 AI，附带 Baseline 兼容数据和多客户端安装方式，适合前端代码生成与审查。',en:'An official skill from the Google Chrome team covering CSS layout, forms, performance, accessibility and built-in AI, with Baseline compatibility data and multi-client install support.'},
+    tags:[['前端','Frontend'],['浏览器','Browser'],['官方','Official']]
+  },
+  {
+    id:'obsidian-skills', name:{zh:'Obsidian 官方技能包',en:'Obsidian Skills'}, cat:'office', rating:4.9, source:'GitHub', stars:'58.7k', addedAt:'2026-12-14',
+    url:'https://github.com/obsidianmd/obsidian-skills',
+    refUrl:'https://wpnews.pro/news/google-meta-and-obsidian-put-coding-agent-skills-on-githubs-trending-list',
+    desc:{zh:'教 Agent 使用 Obsidian 风格 Markdown、Bases、JSON Canvas 与命令行管理笔记库。',en:'Teaches agents to use Obsidian flavored Markdown, Bases, JSON Canvas and the CLI to manage vaults.'},
+    detail:{zh:'Obsidian 官方技能集合，涵盖 Markdown 写作、表格视图、画布、obsidian-cli，以及 Defuddle 网页转 Markdown 与 Knap 模板填充，适合个人知识库自动化。',en:'The official Obsidian skill pack covers Markdown writing, table views, canvas, obsidian-cli, Defuddle web-to-Markdown and Knap template filling for knowledge-base automation.'},
+    tags:[['笔记','Notes'],['知识库','Knowledge'],['官方','Official']]
+  },
+  {
+    id:'shadcn-improve', name:{zh:'Improve 贵模型规划技能',en:'Improve'}, cat:'coding', rating:4.8, source:'GitHub', stars:'12.3k', addedAt:'2026-12-14',
+    url:'https://github.com/shadcn/improve/tree/main/skills/improve',
+    refUrl:'https://wsq.be/?p=5616',
+    desc:{zh:'用最强模型审计代码库并写出分步计划，再交给便宜模型在隔离 worktree 中执行。',en:'Uses a top model to audit a codebase and write a step-by-step plan for cheaper models to execute in an isolated worktree.'},
+    detail:{zh:'shadcn 出品的代码改进工作流：强模型负责发现九类问题并制定计划，执行阶段不直接改主工作区，适合控制 token 成本同时保持审查质量。',en:'A code improvement workflow from shadcn: a strong model audits nine issue categories and writes a plan, while execution happens away from the main worktree to control token cost.'},
+    tags:[['代码审查','Code Review'],['工作流','Workflow'],['成本优化','Cost']]
+  },
+  {
+    id:'unslop-anything', name:{zh:'Unslop 去 AI 味设计',en:'Unslop Anything'}, cat:'design', rating:4.6, source:'GitHub', stars:'3.9k', addedAt:'2026-12-14',
+    url:'https://github.com/erkamyaman/unslop-anything/tree/main/skills/unslop-anything',
+    refUrl:'https://upstar.dev/t/agent-skills/week/2026-11-30',
+    desc:{zh:'识别并修复移动端、Web 与网站中看起来像 AI 生成的界面和交互。',en:'Finds and fixes AI-looking UI and UX patterns in mobile apps, web apps and websites.'},
+    detail:{zh:'2026 年 11 月新建并快速上榜的技能，针对编号徽章、装饰图标、状态点、图表标题等 AI 味元素给出可执行的替换规则，支持多客户端。',en:'A fast-rising skill created in November 2026 that gives actionable rules to replace AI tells such as numbered badges, decorative icons, status dots and chart labels.'},
+    tags:[['界面设计','UI'],['去AI味','Anti-slop'],['审查','Audit']]
+  },
+  {
+    id:'visualize', name:{zh:'Visualize 交互式讲解',en:'Visualize'}, cat:'design', rating:4.5, source:'GitHub', stars:'2k', addedAt:'2026-12-14',
+    url:'https://github.com/Aaryan1524/Visualize',
+    refUrl:'https://upstar.dev/t/agent-skills/week/2026-11-30',
+    desc:{zh:'把一句话需求变成带旁白、可交互的步骤式可视化讲解与预测练习。',en:'Turns a one-line request into narrated, step-through visual explanations with prediction practice.'},
+    detail:{zh:'面向算法与数据结构的教育型技能，输出经过运行模型校验的图示，并加入语音讲解和读者预测环节，适合教学、科普与学习材料制作。',en:'An educational skill for algorithms and data structures that produces model-checked figures, voice narration and reader prediction exercises for teaching and learning materials.'},
+    tags:[['可视化','Visualization'],['教育','Education'],['算法','Algorithms']]
+  },
+  {
+    id:'pixelcore', name:{zh:'Pixelcore 像素游戏创作',en:'Pixelcore'}, cat:'game', rating:4.5, source:'GitHub', stars:'2.9k', addedAt:'2026-12-14',
+    url:'https://github.com/xikhar/pixelcore/tree/main/skills/pixelcore',
+    refUrl:'https://upstar.dev/t/agent-skills/week/2026-11-30',
+    desc:{zh:'用 Agent 生成像素风游戏、精灵图与动画，内置素材与脚本工作流。',en:'Generates pixel-art games, sprites and animations with an agent, including assets and script workflows.'},
+    detail:{zh:'2026 年 12 月新上榜技能，把像素画规范、调色板、逐帧动画和游戏资源组织写成 SKILL.md，适合独立游戏原型与教学演示。',en:'A newly ranked skill in December 2026 that encodes pixel-art rules, palettes, frame animation and asset organization for game prototypes and demos.'},
+    tags:[['像素画','Pixel Art'],['游戏','Game'],['动画','Animation']]
+  },
+  {
+    id:'make-the-film', name:{zh:'Make the Film 短片生成',en:'Make the Film'}, cat:'video', rating:4.4, source:'GitHub', stars:'834', addedAt:'2026-12-14',
+    url:'https://github.com/JamesDimachkie/make-the-film/tree/main/skills/make-the-film',
+    refUrl:'https://upstar.dev/t/agent-skills/week/2026-11-30',
+    desc:{zh:'根据开放式 brief 生成画面与声音同步的短片和动效。',en:'Turns an open brief into short films and motion pieces with synchronized picture and sound.'},
+    detail:{zh:'面向创意编码的视频技能，使用 ffmpeg、shader 与工具链说明组织分镜和渲染流程，适合做概念短片、产品动效和社交媒体视频原型。',en:'A creative-coding video skill that uses ffmpeg, shaders and documented tooling to organize storyboards and rendering for concept films and social video prototypes.'},
+    tags:[['视频','Video'],['动效','Motion'],['创意编码','Creative Coding']]
+  },
+  {
+    id:'stitch-skills', name:{zh:'Stitch Skills 设计生成技能',en:'Stitch Skills'}, cat:'design', rating:4.8, source:'GitHub', stars:'18k', addedAt:'2026-12-14',
+    url:'https://github.com/google-labs-code/stitch-skills',
+    desc:{zh:'Google Labs 出品的 Stitch MCP 技能库，让 Agent 生成与编辑界面设计稿。',en:'A Google Labs skill library for the Stitch MCP server that lets agents generate and edit UI designs.'},
+    detail:{zh:'包含 stitch-design、stitch-build 与 utilities 等技能，遵循 Agent Skills 开放标准，可在 Antigravity、Gemini CLI、Claude Code 与 Cursor 中使用。',en:'Includes stitch-design, stitch-build and utility skills following the Agent Skills open standard for Antigravity, Gemini CLI, Claude Code and Cursor.'},
+    tags:[['UI设计','UI Design'],['Google','Google'],['MCP','MCP']]
+  },
+  {
+    id:'java-backend-skills', name:{zh:'Java 后端开发技能集',en:'Java Backend Skills'}, cat:'coding', rating:4.4, source:'Gitee', stars:'—', addedAt:'2026-12-14',
+    url:'https://gitee.com/cjh1011/skills',
+    desc:{zh:'遵循 Anthropic Skills 规范的 Java 后端开发技能，覆盖 REST API、事务、异常、校验与日志。',en:'Java backend skills following the Anthropic Skills standard, covering REST APIs, transactions, exceptions, validation and logging.'},
+    detail:{zh:'Gitee 上的中文原创技能集合，提供 java-rest-api-design、java-service-layer、java-exception-handling 等六个 Spring Boot 常用技能，可直接复制到项目技能目录。',en:'A Chinese-origin Gitee collection with six Spring Boot skills including REST API design, service layer, exception handling, validation, response wrapping and logging.'},
+    tags:[['Java','Java'],['Spring Boot','Spring Boot'],['后端','Backend']]
+  },
+  {
+    id:'c-drive-cleanup', name:{zh:'C 盘安全清理',en:'C Drive Cleanup'}, cat:'office', rating:4.3, source:'Gitee', stars:'—', addedAt:'2026-12-14',
+    url:'https://gitee.com/wsy-yjys/cola-skills/tree/master/c-drive-cleanup',
+    desc:{zh:'扫描 Windows C 盘占用，按风险分级输出可确认的清理清单，确认后回收站式删除。',en:'Scans Windows C drive usage, outputs a risk-graded cleanup checklist and moves confirmed items to recycle bin.'},
+    detail:{zh:'来自 B 站视频演示的零依赖 SKILL.md，先分析临时文件、开发缓存与休眠文件，再让用户逐项确认；个人文件与云盘目录不碰，删除可恢复。',en:'A zero-dependency SKILL.md from a Bilibili demo: analyzes temp files, dev caches and hibernation files, then asks for item confirmation; personal files and cloud folders are untouched and deletions are recoverable.'},
+    tags:[['系统清理','Cleanup'],['Windows','Windows'],['安全','Safety']]
+  }
+];
+
+/* =========================================================
+   i18n
+   ========================================================= */
+const I18N = {
+  zh: {
+    eyebrow: 'CURATED AGENT SKILLS',
+    brandName: 'Agent 技能市场',
+    heroTitle: '给 AI Agent 装上<span class="hl">超能力</span>',
+    slogan: '好用 · 免费 · 中文优先，技能一站配齐',
+    subtitle: '精选 GitHub/Gitee/百度/必应/今日头条 上优质 Agent Skills，按分类浏览、按关键词搜索，即查即用。',
+    statSkills: '精选技能', statCats: '技能分类', statSources: '开源来源', statFree: '免费开放',
+    searchPlaceholder: '搜索技能名称或简介，如 PDF、写作、游戏、MCP…',
+    searchBtn: '搜索', hot: '热门搜索',
+    hotKeys: ['PDF','写作','游戏','MCP','安全','设计'],
+    catTitle: '技能分类', catHint: '点击分类快速筛选',
+    sortRecommended: '最推荐', sortLatest: '最新',
+    sortNote: '按匹配度 + 推荐指数由高到低排序',
+    sortNoteLatest: '按收录时间由近到远排序',
+    addedAt: '收录时间',
+    result: '共找到 <b>{n}</b> 个技能',
+    detail: '查看详情', detailMore: '详细说明', open: '访问技能地址', copy: '复制地址', copied: '已复制',
+    copyInstall: '复制安装提示词', installCopied: '提示词已复制', installPrompt: '帮我安装{url}这个技能',
+    refTitle: '推荐出处 · 查看博主原文',
+    rating: '推荐指数', source: '来源', stars: '热度', tags: '标签', about: '关于本技能',
+    emptyTitle: '没有找到匹配的技能',
+    emptyDesc: '试试更换关键词，或点击上方分类浏览全部技能。',
+    reset: '清空筛选',
+    footer: '数据整理自 GitHub/Gitee/百度/必应/今日头条 公开仓库与社区推荐',
+    footerRating: '推荐指数依据 Star 数与社区口碑综合评定',
+    authorContact: '作者联系方式：272228000@qq.com',
+    official: '官方', github: 'GitHub', gitee: 'Gitee'
+  },
+  en: {
+    eyebrow: 'CURATED AGENT SKILLS',
+    brandName: 'Agent Skill Market',
+    heroTitle: 'Supercharge Your <span class="hl">AI Agent</span>',
+    slogan: 'Useful · Free · Chinese-friendly — all skills in one place',
+    subtitle: 'Curated Agent Skills from GitHub/Gitee/Baidu/Bing/Toutiao. Browse by category, search by keyword, and start instantly.',
+    statSkills: 'Curated Skills', statCats: 'Categories', statSources: 'Sources', statFree: 'Free',
+    searchPlaceholder: 'Search skill names or descriptions, e.g. PDF, writing, game, MCP…',
+    searchBtn: 'Search', hot: 'Popular:',
+    hotKeys: ['PDF','writing','game','MCP','security','design'],
+    catTitle: 'Categories', catHint: 'Click a category to filter',
+    sortRecommended: 'Top Rated', sortLatest: 'Newest',
+    sortNote: 'Sorted by match + recommendation, high to low',
+    sortNoteLatest: 'Sorted by newest added date',
+    addedAt: 'Added',
+    result: '<b>{n}</b> skills found',
+    detail: 'Details', detailMore: 'More Details', open: 'Visit Skill', copy: 'Copy URL', copied: 'Copied',
+    copyInstall: 'Copy Install Prompt', installCopied: 'Prompt copied', installPrompt: '帮我安装{url}这个技能',
+    refTitle: 'Recommended by · Read the original article',
+    rating: 'Recommendation', source: 'Source', stars: 'Popularity', tags: 'Tags', about: 'About this skill',
+    emptyTitle: 'No matching skills found',
+    emptyDesc: 'Try a different keyword, or browse all skills by clicking a category above.',
+    reset: 'Clear filters',
+    footer: 'Data collected from public GitHub/Gitee/Baidu/Bing/Toutiao repos and community recommendations',
+    footerRating: 'Ratings are based on stars and community reputation',
+    authorContact: 'Author contact: 272228000@qq.com',
+    official: 'Official', github: 'GitHub', gitee: 'Gitee'
+  }
+};
+
+/* =========================================================
+   Logic
+   ========================================================= */
+const state = {
+  lang: localStorage.getItem('skillmarket-lang') || 'zh',
+  cat: 'all',
+  query: '',
+  sort: 'rating'
+};
+
+const $ = (sel) => document.querySelector(sel);
+const t = () => I18N[state.lang];
+const txt = (obj) => obj ? (obj[state.lang] || obj.zh || '') : '';
+
+function catName(id) {
+  const c = CATEGORIES.find(x => x.id === id);
+  return c ? txt(c) : id;
+}
+
+/** 简单子序列模糊匹配：仅用于名称/标签，且词长 >= 3 */
+function fuzzy(haystack, needle) {
+  if (needle.length < 3) return false;
+  let i = 0;
+  for (const ch of haystack) {
+    if (ch === needle[i]) i++;
+    if (i === needle.length) return true;
+  }
+  return false;
+}
+
+function applyStaticI18n() {
+  document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (key === 'heroTitle') el.innerHTML = t()[key];
+    else el.textContent = t()[key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    el.placeholder = t()[el.getAttribute('data-i18n-ph')];
+  });
+  $('#langLabel').textContent = state.lang === 'zh' ? 'EN' : '中';
+  $('#statSkills').textContent = SKILLS.length;
+  $('#statCats').textContent = CATEGORIES.length - 1;
+  updateSortNote();
+}
+
+function renderHot() {
+  $('#hotRow').innerHTML = `<span>${t().hot}</span>` + t().hotKeys.map(k =>
+    `<button type="button" class="hot-tag" data-k="${k}">${k}</button>`
+  ).join('');
+  $('#hotRow').querySelectorAll('.hot-tag').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('#searchInput').value = btn.dataset.k;
+      state.query = btn.dataset.k.trim().toLowerCase();
+      state.cat = 'all';
+      renderCategories();
+      renderGrid();
+      window.scrollTo({ top: document.querySelector('.toolbar').offsetTop - 70, behavior: 'smooth' });
+    });
+  });
+}
+
+function renderCategories() {
+  const counts = {};
+  SKILLS.forEach(s => { counts[s.cat] = (counts[s.cat] || 0) + 1; });
+  $('#categories').innerHTML = CATEGORIES.map(c => {
+    const n = c.id === 'all' ? SKILLS.length : (counts[c.id] || 0);
+    return `<button type="button" class="chip ${state.cat === c.id ? 'active' : ''}" data-cat="${c.id}">
+      <span class="ico">${c.ico}</span>${txt(c)}<span class="num">${n}</span>
+    </button>`;
+  }).join('');
+  $('#categories').querySelectorAll('.chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.cat = btn.dataset.cat;
+      renderCategories();
+      renderGrid();
+    });
+  });
+}
+
+function updateSortNote() {
+  const note = $('#sortNote');
+  if (note) note.textContent = state.sort === 'newest' ? t().sortNoteLatest : t().sortNote;
+}
+
+function renderSortTabs() {
+  const tabs = [
+    { id: 'rating', label: t().sortRecommended },
+    { id: 'newest', label: t().sortLatest }
+  ];
+  $('#sortTabs').innerHTML = tabs.map(x =>
+    `<button type="button" class="sort-btn ${state.sort === x.id ? 'active' : ''}" data-sort="${x.id}">${x.label}</button>`
+  ).join('');
+  $('#sortTabs').querySelectorAll('.sort-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.sort = btn.dataset.sort;
+      renderSortTabs();
+      updateSortNote();
+      renderGrid();
+    });
+  });
+}
+
+function getResults() {
+  const terms = state.query ? state.query.toLowerCase().split(/\s+/).filter(Boolean) : [];
+  const out = [];
+
+  for (const s of SKILLS) {
+    if (state.cat !== 'all' && s.cat !== state.cat) continue;
+
+    let matchScore = 0;
+    if (terms.length) {
+      const nameText = (s.name.zh + ' ' + s.name.en + ' ' + s.id).toLowerCase();
+      const tagList = s.tags.flat().join(' ').toLowerCase();
+      const descText = (txt(s.desc) + ' ' + s.desc.zh + ' ' + s.desc.en + ' ' +
+                        s.detail.zh + ' ' + s.detail.en + ' ' + tagList).toLowerCase();
+      let ok = true;
+      for (const term of terms) {
+        if (nameText.includes(term)) matchScore += 100;
+        else if (descText.includes(term)) matchScore += 40;
+        else if (fuzzy(nameText, term)) matchScore += 18;
+        else if (fuzzy(tagList, term)) matchScore += 12;
+        else { ok = false; break; }
+      }
+      if (!ok) continue;
+    }
+
+    // 匹配度权重高于推荐指数，二者共同决定最终排序
+    const finalScore = matchScore * 10 + s.rating;
+    out.push({ skill: s, matchScore, finalScore });
+  }
+
+  if (state.sort === 'newest') {
+    out.sort((a, b) =>
+      b.skill.addedAt.localeCompare(a.skill.addedAt) || b.skill.rating - a.skill.rating
+    );
+  } else {
+    out.sort((a, b) => b.finalScore - a.finalScore || b.skill.rating - a.skill.rating);
+  }
+  return out;
+}
+
+function starHTML(rating) {
+  const rounded = Math.round(rating);
+  let s = '';
+  for (let i = 1; i <= 5; i++) s += `<span class="${i <= rounded ? '' : 'off'}">★</span>`;
+  return s;
+}
+
+function badgeHTML(s) {
+  if (s.source === 'Anthropic') return `<span class="badge official">${t().official}</span>`;
+  if (s.source === 'Gitee') return `<span class="badge gitee">Gitee</span>`;
+  return `<span class="badge github">GitHub</span>`;
+}
+
+function renderGrid() {
+  const results = getResults();
+  $('#resultCount').innerHTML = t().result.replace('{n}', results.length);
+
+  if (!results.length) {
+    $('#grid').innerHTML = `<div class="empty">
+      <div class="icon">⌕</div>
+      <h3>${t().emptyTitle}</h3>
+      <p>${t().emptyDesc}</p>
+      <button type="button" id="resetBtn">${t().reset}</button>
+    </div>`;
+    $('#resetBtn').addEventListener('click', () => {
+      state.query = ''; state.cat = 'all';
+      $('#searchInput').value = '';
+      renderCategories(); renderGrid();
+    });
+    return;
+  }
+
+  $('#grid').innerHTML = results.map(({ skill: s }) => `
+    <article class="card">
+      <div class="card-top">
+        <div class="card-title">${txt(s.name)}<span class="en-name">${s.name.en}</span></div>
+        ${badgeHTML(s)}
+      </div>
+      <div class="card-line">
+        <span class="card-cat">${catName(s.cat)}</span>
+        <span class="card-date" title="${t().addedAt}">${t().addedAt} · ${s.addedAt}</span>
+      </div>
+      <p class="card-desc">${txt(s.desc)}</p>
+      <div class="card-tags">${s.tags.slice(0,3).map(tag =>
+        `<span class="tag">${tag[state.lang === 'zh' ? 0 : 1]}</span>`).join('')}</div>
+      <div class="card-meta">
+        <span class="rating" title="${t().rating}">
+          <span class="stars">${starHTML(s.rating)}</span>
+          <span class="rating-num">${s.rating.toFixed(1)}</span>
+        </span>
+        <button class="btn-detail" type="button" data-id="${s.id}">${t().detail} →</button>
+      </div>
+    </article>
+  `).join('');
+
+  $('#grid').querySelectorAll('.btn-detail').forEach(btn => {
+    btn.addEventListener('click', () => openDetail(btn.dataset.id));
+  });
+}
+
+function openDetail(id) {
+  const s = SKILLS.find(x => x.id === id);
+  if (!s) return;
+
+  $('#modalBody').innerHTML = `
+    <span class="modal-cat">${catName(s.cat)} · ${badgeHTML(s)}</span>
+    <h3 id="modalTitle">${txt(s.name)}<small>${s.name.en}</small></h3>
+
+    <div class="modal-rating">
+      <span class="stars">${starHTML(s.rating)}</span>
+      <b>${s.rating.toFixed(1)}</b>
+      <span>/ 5.0 · ${t().rating}</span>
+    </div>
+
+    <div class="modal-section">
+      <h4>${t().about}</h4>
+      <p>${txt(s.desc)}</p>
+    </div>
+
+    <div class="modal-section">
+      <h4>${t().detailMore}</h4>
+      <p>${txt(s.detail)}</p>
+    </div>
+
+    <div class="modal-facts">
+      <div class="fact"><span>${t().source}</span><b>${s.source}</b></div>
+      <div class="fact"><span>${t().stars}</span><b>${s.stars}</b></div>
+      <div class="fact"><span>${t().addedAt}</span><b>${s.addedAt}</b></div>
+    </div>
+
+    <div class="modal-tags">${s.tags.map(tag =>
+      `<span class="tag">${tag[state.lang === 'zh' ? 0 : 1]}</span>`).join('')}</div>
+
+    ${s.refUrl ? `<div class="ref-box">
+      <label>📰 ${t().refTitle}</label>
+      <a class="ref-link" href="${s.refUrl}" target="_blank" rel="noopener noreferrer">${s.refUrl} ↗</a>
+    </div>` : ''}
+
+    <div class="link-box">
+      <label>🔗 ${t().open}</label>
+      <div class="link-row">
+        <input type="text" id="skillUrl" value="${s.url}" readonly aria-label="Skill URL">
+        <div class="link-actions">
+          <button class="btn-install" type="button" id="installPromptBtn">${t().copyInstall}</button>
+          <button class="btn-copy" type="button" id="copyBtn">${t().copy}</button>
+          <a class="btn-open" href="${s.url}" target="_blank" rel="noopener noreferrer">${t().open} ↗</a>
+        </div>
+      </div>
+    </div>
+  `;
+
+  $('#modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+
+  $('#copyBtn').addEventListener('click', async () => {
+    const input = $('#skillUrl');
+    try {
+      await navigator.clipboard.writeText(s.url);
+      $('#copyBtn').textContent = t().copied;
+    } catch (e) {
+      input.select();
+      document.execCommand('copy');
+      $('#copyBtn').textContent = t().copied;
+    }
+    setTimeout(() => { const b = $('#copyBtn'); if (b) b.textContent = t().copy; }, 1600);
+  });
+
+  $('#installPromptBtn').addEventListener('click', async () => {
+    const prompt = t().installPrompt.replace('{url}', s.url);
+    try {
+      await navigator.clipboard.writeText(prompt);
+      $('#installPromptBtn').textContent = t().installCopied;
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = prompt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      $('#installPromptBtn').textContent = t().installCopied;
+    }
+    setTimeout(() => { const b = $('#installPromptBtn'); if (b) b.textContent = t().copyInstall; }, 1600);
+  });
+}
+
+function closeModal() {
+  $('#modal').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function renderAll() {
+  applyStaticI18n();
+  renderHot();
+  renderCategories();
+  renderSortTabs();
+  renderGrid();
+}
+
+/* Events */
+$('#searchForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  state.query = $('#searchInput').value.trim().toLowerCase();
+  renderGrid();
+});
+
+$('#langBtn').addEventListener('click', () => {
+  state.lang = state.lang === 'zh' ? 'en' : 'zh';
+  localStorage.setItem('skillmarket-lang', state.lang);
+  renderAll();
+});
+
+$('#modalClose').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', (e) => {
+  if (e.target === $('#modal')) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+renderAll();
+</script>
+</body>
+</html>
